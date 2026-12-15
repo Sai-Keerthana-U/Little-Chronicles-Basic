@@ -8,80 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        /* Feeding Gap Calculator */
-.gap-calc-toggle {
-    display: flex;
-    background: var(--surface-subtle);
-    border: var(--card-border);
-    border-radius: 999px;
-    padding: 3px;
-    gap: 3px;
-    margin-top: 8px;
-}
 
-.gap-calc-btn {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 7px 0;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.gap-calc-btn.active {
-    background: var(--surface-card);
-    color: var(--primary);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-.gap-time-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.gap-time-input {
-    flex: 1;
-    background: var(--surface-subtle);
-    border: var(--card-border);
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-main);
-    font-family: inherit;
-    outline: none;
-}
-
-.gap-result-box {
-    background: var(--primary-soft);
-    border: 1px dashed var(--primary);
-    border-radius: var(--radius-inner);
-    padding: 12px 14px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.gap-result-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-}
-
-.gap-result-window {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--primary);
-}
         :root {
             /* Light Mode */
             --bg-color: #F8F5F0;
@@ -1627,80 +1554,7 @@
             line-height: 1;
         }
 
-        /* Feeding Gap Calculator */
-.gap-calc-toggle {
-    display: flex;
-    background: var(--surface-subtle);
-    border: var(--card-border);
-    border-radius: 999px;
-    padding: 3px;
-    gap: 3px;
-    margin-top: 8px;
-}
 
-.gap-calc-btn {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 7px 0;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.gap-calc-btn.active {
-    background: var(--surface-card);
-    color: var(--primary);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-.gap-time-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.gap-time-input {
-    flex: 1;
-    background: var(--surface-subtle);
-    border: var(--card-border);
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-main);
-    font-family: inherit;
-    outline: none;
-}
-
-.gap-result-box {
-    background: var(--primary-soft);
-    border: 1px dashed var(--primary);
-    border-radius: var(--radius-inner);
-    padding: 12px 14px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.gap-result-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-}
-
-.gap-result-window {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--primary);
-}
 
 
         /* Tier Board */
@@ -2820,34 +2674,21 @@
                     </div>
                 </div>
 
-                <!-- FEATURE: FEEDING GAP CALCULATOR (NO SAVE) -->
-                <div class="dropdown-feature-card open" id="feedingGapCard">
-                    <div class="dropdown-feature-header" onclick="toggleCardDropdown('feedingGapCard')">
+                <!-- FEATURE: NOTES FOR HER -->
+                <div class="dropdown-feature-card open" id="user2NotesCard">
+                    <div class="dropdown-feature-header" onclick="toggleCardDropdown('user2NotesCard')">
                         <div class="feature-header-left">
-                            <div class="feature-icon-badge">⏳</div>
+                            <div class="feature-icon-badge">📝</div>
                             <div class="feature-titles-group">
-                                <span class="feature-main-title">Feeding Gap Timer</span>
-                                <span class="feature-sub-title">Milk ↔ Solids Window Calculator</span>
+                                <span class="feature-main-title">Notes</span>
+                                <span class="feature-sub-title" id="user2NotesSub">Quick notes & reminders</span>
                             </div>
                         </div>
                         <div class="feature-chevron">▼</div>
                     </div>
 
                     <div class="dropdown-feature-body">
-                        <div class="gap-calc-toggle">
-                            <button class="gap-calc-btn active" id="btnMilkToSolids" onclick="setGapMode('milk2solids')">🍼 Milk → 🥣 Solids</button>
-                            <button class="gap-calc-btn" id="btnSolidsToMilk" onclick="setGapMode('solids2milk')">🥣 Solids → 🍼 Milk</button>
-                        </div>
-
-                        <div class="gap-time-row">
-                            <input type="time" id="gapBaseTime" class="gap-time-input" oninput="calculateFeedingWindow()">
-                            <button class="add-note-btn" onclick="setGapTimeNow()">Now</button>
-                        </div>
-
-                        <div class="gap-result-box">
-                            <span class="gap-result-label" id="gapResultLabel">Recommended Solids Window (+1 to 1.5 hrs)</span>
-                            <div class="gap-result-window" id="gapResultWindow">-- : --</div>
-                        </div>
+                        <textarea id="user2SimpleNotesText" class="webhub-simple-notes" style="height: 130px; margin-top: 8px;" placeholder="Jot down notes, milestones, doctor questions, or daily reminders..." oninput="saveUser2SimpleNotes()"></textarea>
                     </div>
                 </div>
 
@@ -4950,6 +4791,7 @@
             saveWhimsicalFolders();
             saveMealPlanLinks();
             saveNutrientBuilderData();
+            saveUser2SimpleNotes();
             syncAllWishlistBlocks();
 
             const payload = getFullPayload();
@@ -5019,6 +4861,7 @@
                 whimsicalFolders,
                 babyFoodDB,
                 nutrientLabels,
+                user2SimpleNotes,
                 mealPlanUrl1: localStorage.getItem('lc_mealplan_url_1') || '',
                 mealPlanUrl2: localStorage.getItem('lc_mealplan_url_2') || '',
                 profileName1: localStorage.getItem('lc_profile_name_1') || 'User 1',
@@ -5121,6 +4964,10 @@
                         nutrientLabels = data.nutrientLabels;
                         localStorage.setItem('lc_baby_nutrients', JSON.stringify(nutrientLabels));
                     }
+                    if (data.user2SimpleNotes !== undefined) {
+                        user2SimpleNotes = data.user2SimpleNotes;
+                        localStorage.setItem('lc_user2_simple_notes', user2SimpleNotes);
+                    }
                     if (data.mealPlanUrl1) localStorage.setItem('lc_mealplan_url_1', data.mealPlanUrl1);
                     if (data.mealPlanUrl2) localStorage.setItem('lc_mealplan_url_2', data.mealPlanUrl2);
 
@@ -5146,6 +4993,7 @@
                     loadWorkoutData();
                     loadWhimsicalFolders();
                     initNutrientBuilder();
+                    loadUser2SimpleNotes();
 
                     statusEl.innerText = '✓ Restored successfully!';
                     statusEl.style.color = '#2E7D32';
@@ -5202,7 +5050,7 @@
             sortNotesList();
             renderNotesList();
             checkBackupReminder();
-            setGapTimeNow();
+            loadUser2SimpleNotes();
             initNutrientBuilder();
         });
 
@@ -5517,55 +5365,41 @@
             }).join('');
         }
 
-        // Ephemeral Feeding Gap Calculator (Zero Storage)
-let currentGapMode = 'milk2solids';
+        // User 2 Simple Notes Logic
+        let user2SimpleNotes = '';
 
-function setGapMode(mode) {
-    currentGapMode = mode;
-    document.getElementById('btnMilkToSolids').classList.toggle('active', mode === 'milk2solids');
-    document.getElementById('btnSolidsToMilk').classList.toggle('active', mode === 'solids2milk');
-    calculateFeedingWindow();
-}
+        function loadUser2SimpleNotes() {
+            try {
+                const saved = localStorage.getItem('lc_user2_simple_notes');
+                if (saved !== null) user2SimpleNotes = saved;
+            } catch (e) {}
+            const ta = document.getElementById('user2SimpleNotesText');
+            if (ta) ta.value = user2SimpleNotes;
+            updateUser2NotesSub();
+        }
 
-function setGapTimeNow() {
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    const input = document.getElementById('gapBaseTime');
-    if (input) {
-        input.value = `${hh}:${mm}`;
-        calculateFeedingWindow();
-    }
-}
+        function saveUser2SimpleNotes() {
+            const ta = document.getElementById('user2SimpleNotesText');
+            if (ta) {
+                user2SimpleNotes = ta.value;
+                try {
+                    localStorage.setItem('lc_user2_simple_notes', user2SimpleNotes);
+                } catch (e) {}
+                updateUser2NotesSub();
+            }
+        }
 
-function formatMinutesToAMPM(totalMins) {
-    const wrapped = ((totalMins % 1440) + 1440) % 1440;
-    let h = Math.floor(wrapped / 60);
-    const m = String(wrapped % 60).padStart(2, '0');
-    const ampm = h >= 12 ? 'PM' : 'AM';
-    h = h % 12 || 12;
-    return `${h}:${m} ${ampm}`;
-}
-
-function calculateFeedingWindow() {
-    const input = document.getElementById('gapBaseTime');
-    const labelEl = document.getElementById('gapResultLabel');
-    const windowEl = document.getElementById('gapResultWindow');
-    if (!input || !input.value) return;
-
-    const [hh, mm] = input.value.split(':').map(Number);
-    const baseTotalMins = hh * 60 + mm;
-
-    if (currentGapMode === 'milk2solids') {
-        // Milk -> Solids: +60 to +90 mins
-        labelEl.innerText = 'Recommended Solids Window (+1 to 1.5 hrs)';
-        windowEl.innerText = `${formatMinutesToAMPM(baseTotalMins + 60)} – ${formatMinutesToAMPM(baseTotalMins + 90)}`;
-    } else {
-        // Solids -> Milk: +90 to +120 mins
-        labelEl.innerText = 'Recommended Milk Window (+1.5 to 2 hrs)';
-        windowEl.innerText = `${formatMinutesToAMPM(baseTotalMins + 90)} – ${formatMinutesToAMPM(baseTotalMins + 120)}`;
-    }
-}
+        function updateUser2NotesSub() {
+            const sub = document.getElementById('user2NotesSub');
+            if (!sub) return;
+            const trimmed = user2SimpleNotes.trim();
+            if (!trimmed) {
+                sub.innerText = 'Quick notes & reminders';
+            } else {
+                const lines = trimmed.split('\n').filter(Boolean).length;
+                sub.innerText = `${lines} ${lines === 1 ? 'line' : 'lines'} saved`;
+            }
+        }
 
     </script>
 </body>
