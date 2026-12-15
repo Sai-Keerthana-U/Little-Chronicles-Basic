@@ -2168,6 +2168,31 @@
     border-color: var(--primary);
 }
 
+    
+/* Compact Bento Optimization for Zero-Scroll Overview */
+.compact-card {
+    min-height: 96px;
+    padding: 12px 13px 13px;
+}
+.micro-card {
+    min-height: 96px;
+    padding: 10px 6px;
+}
+.card-bottom {
+    margin-top: 9px;
+}
+.feature-modal-sheet {
+    max-width: 450px;
+    max-height: 88vh;
+    padding: 18px 16px 22px;
+}
+.feature-modal-sheet.wl-color-default { background: var(--surface-card); }
+.feature-modal-sheet.wl-color-yellow { background: var(--sticky-yellow); }
+.feature-modal-sheet.wl-color-green { background: var(--sticky-green); }
+.feature-modal-sheet.wl-color-pink { background: var(--sticky-pink); }
+.feature-modal-sheet.wl-color-blue { background: var(--sticky-blue); }
+.feature-modal-sheet.wl-color-purple { background: var(--sticky-purple); }
+
     </style>
 </head>
 <body>
@@ -2225,191 +2250,118 @@
 
         <!-- USER 1 DASHBOARD -->
         <main id="view-user1" class="view-content active-view">
-            <div style="display: flex; flex-direction: column; gap: 14px;">
-                
-                <!-- 2x2 Bento Grid -->
-                <div class="bento-grid">
-                    <div class="compact-card" onclick="openResourceDrawer('ebooks')">
-                        <div class="card-top">
-                            <div class="icon-badge">🌐</div>
-                            <div class="card-arrow">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </div>
-                        </div>
-                        <div class="card-bottom">
-                            <h3 class="card-heading">eBooks Vault</h3>
-                            <p class="card-subtitle" id="ebookCount">5 resources</p>
+            <div class="bento-grid">
+                <!-- 1. eBooks Vault -->
+                <div class="compact-card" onclick="openResourceDrawer('ebooks')">
+                    <div class="card-top">
+                        <div class="icon-badge">🌐</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </div>
                     </div>
-
-                    <div class="compact-card" onclick="openResourceDrawer('audiobooks')">
-                        <div class="card-top">
-                            <div class="icon-badge">🎧</div>
-                            <div class="card-arrow">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </div>
-                        </div>
-                        <div class="card-bottom">
-                            <h3 class="card-heading">Audiobook Stash</h3>
-                            <p class="card-subtitle" id="audioCount">5 resources</p>
-                        </div>
-                    </div>
-
-                    <div class="compact-card" onclick="openResourceDrawer('tools')">
-                        <div class="card-top">
-                            <div class="icon-badge">⚡</div>
-                            <div class="card-arrow">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </div>
-                        </div>
-                        <div class="card-bottom">
-                            <h3 class="card-heading">Tools & Converters</h3>
-                            <p class="card-subtitle" id="toolsCount">4 tools</p>
-                        </div>
-                    </div>
-
-                    <div class="split-card-wrapper">
-                        <div class="micro-card" onclick="openSpecificNotesView('notes')">
-                            <div class="micro-icon">📝</div>
-                            <div class="micro-heading">Notes</div>
-                            <div class="micro-subtitle" id="stickyCount">0 notes</div>
-                        </div>
-                        <div class="micro-card" onclick="openSpecificNotesView('todo')">
-                            <div class="micro-icon">✅</div>
-                            <div class="micro-heading">To-Do</div>
-                            <div class="micro-subtitle" id="todoCount">0 pending</div>
-                        </div>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">eBooks Vault</h3>
+                        <p class="card-subtitle" id="ebookCount">5 resources</p>
                     </div>
                 </div>
 
-                <!-- FEATURE: USER 1 MEAL PLAN -->
-                <div class="dropdown-feature-card open" id="user1MealPlanCard">
-                    <div class="dropdown-feature-header" onclick="toggleCardDropdown('user1MealPlanCard')">
-                        <div class="feature-header-left">
-                            <div class="feature-icon-badge">🥗</div>
-                            <div class="feature-titles-group">
-                                <span class="feature-main-title">Meal Plan</span>
-                                <span class="feature-sub-title" id="user1MealPlanSub">Private Drive File</span>
-                            </div>
+                <!-- 2. Audiobook Stash -->
+                <div class="compact-card" onclick="openResourceDrawer('audiobooks')">
+                    <div class="card-top">
+                        <div class="icon-badge">🎧</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </div>
-                        <div class="feature-chevron">▼</div>
                     </div>
-
-                    <div class="dropdown-feature-body">
-                        <div class="meal-plan-card-body">
-                            <div>
-                                <div style="font-size: 13px; font-weight: 700; color: var(--text-main);">Personal Meal Plan</div>
-                                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Stored privately in Google Drive</div>
-                            </div>
-                            <button id="user1MealPlanBtn" class="meal-plan-open-btn" onclick="openMealPlan(1)">
-                                ↗ Open Plan
-                            </button>
-                        </div>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Audiobook Stash</h3>
+                        <p class="card-subtitle" id="audioCount">5 resources</p>
                     </div>
                 </div>
 
-                <!-- FEATURE: BOOKS OVERVIEW ACCORDION -->
-                <div class="dropdown-feature-card" id="user1BooksOverviewCard">
-                    <div class="dropdown-feature-header" onclick="toggleBooksOverviewDropdown()">
-                        <div class="feature-header-left">
-                            <div class="feature-icon-badge">📖</div>
-                            <div class="feature-titles-group">
-                                <span class="feature-main-title">Books Overview</span>
-                                <span class="feature-sub-title" id="booksOverviewSub">0 overviews</span>
-                            </div>
+                <!-- 3. Tools & Converters -->
+                <div class="compact-card" onclick="openResourceDrawer('tools')">
+                    <div class="card-top">
+                        <div class="icon-badge">⚡</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </div>
-                        <div class="feature-chevron">▼</div>
                     </div>
-
-                    <div class="dropdown-feature-body">
-                        <div id="booksOverviewContainer" style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px;"></div>
-
-                        <button class="add-note-btn" style="width: 100%; margin-top: 4px;" onclick="addBookOverview()">
-                            <span>+</span> Add Book Overview
-                        </button>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Tools & Converters</h3>
+                        <p class="card-subtitle" id="toolsCount">4 tools</p>
                     </div>
                 </div>
 
-                <!-- FEATURE: WORKOUT HUB -->
-                <div class="dropdown-feature-card" id="workoutCard">
-                    <div class="dropdown-feature-header" onclick="toggleWorkoutDropdown()">
-                        <div class="feature-header-left">
-                            <div class="feature-icon-badge">💪</div>
-                            <div class="feature-titles-group">
-                                <span class="feature-main-title">Workout</span>
-                                <span class="feature-sub-title" id="workoutCountSub">Websites, Videos & Routine Notes</span>
-                            </div>
-                        </div>
-                        <div class="feature-chevron">▼</div>
+                <!-- 4. Notes & To-Do Split Tile -->
+                <div class="split-card-wrapper">
+                    <div class="micro-card" onclick="openSpecificNotesView('notes')">
+                        <div class="micro-icon">📝</div>
+                        <div class="micro-heading">Notes</div>
+                        <div class="micro-subtitle" id="stickyCount">0 notes</div>
                     </div>
-
-                    <div class="dropdown-feature-body">
-                        <div class="webhub-subtabs">
-                            <button class="webhub-subtab-btn active" id="subtabSitesBtn" onclick="switchWorkoutSubtab('sites')">🔗 Websites</button>
-                            <button class="webhub-subtab-btn" id="subtabMediaBtn" onclick="switchWorkoutSubtab('media')">📱 YouTube / Insta</button>
-                            <button class="webhub-subtab-btn" id="subtabNotesBtn" onclick="switchWorkoutSubtab('notes')">📝 Notes</button>
-                        </div>
-
-                        <div class="webhub-panel" id="workoutPanelSites">
-                            <div class="webhub-input-row">
-                                <input type="text" id="newSiteName" class="webhub-input" placeholder="Site name (e.g. Workout Plans)">
-                                <input type="url" id="newSiteUrl" class="webhub-input" placeholder="URL (https://...)">
-                                <button class="add-note-btn" onclick="addWorkoutSite()">+ Add</button>
-                            </div>
-                            <div class="webhub-badges-grid" id="workoutSitesList"></div>
-                        </div>
-
-                        <div class="webhub-panel" id="workoutPanelMedia" style="display:none;">
-                            <div class="webhub-input-row">
-                                <input type="text" id="newMediaTitle" class="webhub-input" placeholder="Video/Reel title (e.g. Squat Form)">
-                                <input type="url" id="newMediaUrl" class="webhub-input" placeholder="YouTube/Insta link...">
-                                <button class="add-note-btn" onclick="addWorkoutMedia()">+ Add</button>
-                            </div>
-                            <div class="webhub-badges-grid" id="workoutMediaList"></div>
-                        </div>
-
-                        <div class="webhub-panel" id="workoutPanelNotes" style="display:none;">
-                            <textarea id="workoutSimpleNotesText" class="webhub-simple-notes" placeholder="Jot down workout splits, routine plans, reps, weights or reminders..." oninput="saveWorkoutSimpleNotes()"></textarea>
-                        </div>
+                    <div class="micro-card" onclick="openSpecificNotesView('todo')">
+                        <div class="micro-icon">✅</div>
+                        <div class="micro-heading">To-Do</div>
+                        <div class="micro-subtitle" id="todoCount">0 pending</div>
                     </div>
                 </div>
 
-                <!-- NEW FEATURE: WHIMSICAL WEBSITES (OPTION 2: FOLDERS + 🎲 SURPRISE ME) -->
-                <div class="dropdown-feature-card open" id="whimsicalCard">
-                    <div class="dropdown-feature-header" onclick="toggleWhimsicalDropdown()">
-                        <div class="feature-header-left">
-                            <div class="feature-icon-badge">✨</div>
-                            <div class="feature-titles-group">
-                                <span class="feature-main-title">Whimsical Websites</span>
-                                <span class="feature-sub-title" id="whimsicalSub">0 links</span>
-                            </div>
+                <!-- 5. Meal Plan -->
+                <div class="compact-card" onclick="openMealPlan(1)">
+                    <div class="card-top">
+                        <div class="icon-badge">🥗</div>
+                        <div class="card-arrow">
+                            <span style="font-size:10px; font-weight:800;">↗</span>
                         </div>
-                        <div class="feature-chevron">▼</div>
                     </div>
-
-                    <div class="dropdown-feature-body">
-                        <!-- Top Action Controls: Surprise Me (Random) + Add Folder -->
-                        <div class="whimsical-top-controls">
-                            <button class="surprise-me-btn" onclick="launchRandomWhimsicalSite()" title="Open a random whimsical site!">
-                                🎲 Surprise Me!
-                            </button>
-                            <button class="new-folder-action-btn" onclick="promptCreateFolder()">
-                                📁 + New Folder
-                            </button>
-                        </div>
-
-                        <!-- Add Link into Selected Folder Bar -->
-                        <div class="whimsical-add-bar">
-                            <select id="whimsicalFolderSelect" class="whimsical-folder-select"></select>
-                            <input type="url" id="newWhimsicalUrl" class="webhub-input" placeholder="Paste website URL..." onkeypress="if(event.key==='Enter') addWhimsicalSiteToFolder()">
-                            <button class="add-note-btn" onclick="addWhimsicalSiteToFolder()">+ Add</button>
-                        </div>
-
-                        <!-- Dynamic Folder Accordions Stack -->
-                        <div class="whimsical-folders-stack" id="whimsicalFoldersContainer"></div>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Meal Plan</h3>
+                        <p class="card-subtitle" id="user1MealPlanSub">Private Drive File</p>
                     </div>
                 </div>
 
+                <!-- 6. Books Overview -->
+                <div class="compact-card" onclick="openFeatureModal('modal-booksOverview')">
+                    <div class="card-top">
+                        <div class="icon-badge">📖</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Books Overview</h3>
+                        <p class="card-subtitle" id="booksOverviewSub">0 overviews</p>
+                    </div>
+                </div>
+
+                <!-- 7. Workout Hub -->
+                <div class="compact-card" onclick="openFeatureModal('modal-workout')">
+                    <div class="card-top">
+                        <div class="icon-badge">💪</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Workout</h3>
+                        <p class="card-subtitle" id="workoutCountSub">Sites, Videos & Notes</p>
+                    </div>
+                </div>
+
+                <!-- 8. Whimsical Websites -->
+                <div class="compact-card" onclick="openFeatureModal('modal-whimsical')">
+                    <div class="card-top">
+                        <div class="icon-badge">✨</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Whimsical</h3>
+                        <p class="card-subtitle" id="whimsicalSub">0 links</p>
+                    </div>
+                </div>
             </div>
         </main>
 
@@ -2523,292 +2475,419 @@
 
         <!-- USER 2 DASHBOARD -->
         <main id="view-user2" class="view-content">
-            <div class="features-stack">
-
-                <!-- FEATURE 1: MILK TRACKER -->
-                <div class="dropdown-feature-card open" id="milkCard">
-                    <div class="dropdown-feature-header" onclick="toggleMilkDropdown()">
-                        <div class="feature-header-left">
-                            <div class="feature-icon-badge">🍼</div>
-                            <div class="feature-titles-group">
-                                <span class="feature-main-title">Milk Tracker</span>
-                                <span class="feature-sub-title" id="milkHeaderSub">Today: 0 ml</span>
-                            </div>
+            <div class="bento-grid">
+                <!-- 1. Milk Tracker -->
+                <div class="compact-card" onclick="openFeatureModal('modal-milk')">
+                    <div class="card-top">
+                        <div class="icon-badge">🍼</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </div>
-                        <div class="feature-chevron">▼</div>
                     </div>
-
-                    <div class="dropdown-feature-body">
-                        <div class="milk-progress-box">
-                            <div class="milk-metrics-row">
-                                <div>
-                                    <span style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Consumed</span>
-                                    <div class="milk-total-current"><span id="milkTotalVal">0</span> <small style="font-size:14px; font-weight:600;">ml</small></div>
-                                </div>
-                                <div class="milk-targets-sub">
-                                    Min: <strong>600 ml</strong><br>
-                                    Max: <strong>900 ml</strong>
-                                </div>
-                            </div>
-
-                            <div class="milk-bar-track">
-                                <div class="milk-bar-fill" id="milkProgressBar" style="width: 0%;"></div>
-                            </div>
-
-                            <div class="milk-pct-tags">
-                                <div class="milk-pct-pill">
-                                    <span style="color:var(--text-muted);">Min Goal:</span>
-                                    <strong id="milkMinPct" style="color: #FF9800;">0%</strong>
-                                </div>
-                                <div class="milk-pct-pill">
-                                    <span style="color:var(--text-muted);">Max Goal:</span>
-                                    <strong id="milkMaxPct" style="color: #2E7D32;">0%</strong>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="milk-input-bar">
-                            <input type="number" id="milkInputVal" class="milk-input" placeholder="Amount (ml)..." min="1" step="5" onkeypress="if(event.key==='Enter') addMilkEntry()">
-                            <button class="add-note-btn" onclick="addMilkEntry()">+ Log</button>
-                        </div>
-
-                        <div class="milk-quick-pills">
-                            <span class="milk-pill-btn" onclick="logQuickMilk(60)">+60 ml</span>
-                            <span class="milk-pill-btn" onclick="logQuickMilk(90)">+90 ml</span>
-                            <span class="milk-pill-btn" onclick="logQuickMilk(120)">+120 ml</span>
-                            <span class="milk-pill-btn" onclick="logQuickMilk(150)">+150 ml</span>
-                            <span class="milk-pill-btn" onclick="logQuickMilk(180)">+180 ml</span>
-                        </div>
-
-                        <div class="milk-chips-history" id="milkChipsHistory"></div>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Milk Tracker</h3>
+                        <p class="card-subtitle" id="milkHeaderSub">Today: 0 ml</p>
                     </div>
                 </div>
 
-                <!-- FEATURE: SMART MEAL NUTRIENT BUILDER (FULLY EDITABLE) -->
-                <div class="dropdown-feature-card open" id="nutrientBuilderCard">
-                    <div class="dropdown-feature-header" onclick="toggleCardDropdown('nutrientBuilderCard')">
-                        <div class="feature-header-left">
-                            <div class="feature-icon-badge">🥣</div>
-                            <div class="feature-titles-group">
-                                <span class="feature-main-title">Meal Nutrient Checker</span>
-                                <span class="feature-sub-title" id="nutrientSelectedSub">Tap ingredients to see nutrients</span>
-                            </div>
+                <!-- 2. Meal Nutrient Checker -->
+                <div class="compact-card" onclick="openFeatureModal('modal-nutrient')">
+                    <div class="card-top">
+                        <div class="icon-badge">🥣</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </div>
-                        <div class="feature-chevron">▼</div>
                     </div>
-
-                    <div class="dropdown-feature-body">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; gap:6px; flex-wrap:wrap;">
-                            <span style="font-size:11px; font-weight:700; color:var(--text-muted);">TAP INGREDIENTS FED:</span>
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <button type="button" class="folder-tool-btn" style="color:var(--primary); opacity:1; font-weight:700;" onclick="toggleFoodManageMode()" id="toggleFoodEditBtn">✏️ Edit Foods</button>
-                                <button type="button" class="folder-tool-btn" style="color:#E53935; opacity:1; font-weight:700;" onclick="clearSelectedIngredients()">Clear ✕</button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="nutrient-cat-label">🧈 Healthy Fats</div>
-                            <div class="ingredient-pills-wrap" id="pills-fats"></div>
-
-                            <div class="nutrient-cat-label">🌾 Cereals / Grains</div>
-                            <div class="ingredient-pills-wrap" id="pills-grains"></div>
-
-                            <div class="nutrient-cat-label">🥕 Veggies</div>
-                            <div class="ingredient-pills-wrap" id="pills-veggies"></div>
-
-                            <div class="nutrient-cat-label">🍌 Fruits</div>
-                            <div class="ingredient-pills-wrap" id="pills-fruits"></div>
-                        </div>
-
-                        <div class="nutrient-meter-box">
-                            <div style="font-size:10.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.4px;">
-                                Nutrients Covered in This Meal:
-                            </div>
-                            <div class="nutrient-badges-grid" id="nutrientBadgesGrid"></div>
-                        </div>
-
-                        <!-- Toggle Button for Adding / Mapping Foods & Custom Nutrients -->
-                        <button type="button" class="new-folder-action-btn" style="width:100%; justify-content:center;" onclick="toggleAddFoodDrawer()">
-                            ➕ Add / Map Food & Nutrients
-                        </button>
-
-                        <!-- Collapsible Add/Edit Food & Custom Nutrient Drawer -->
-                        <div class="nutrient-editor-drawer" id="foodEditorDrawer" style="display:none;">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <span style="font-size:12px; font-weight:800; color:var(--primary);" id="foodFormHeading">ADD NEW FOOD</span>
-                                <button type="button" class="folder-tool-btn" style="opacity:1;" onclick="resetFoodForm()">Reset</button>
-                            </div>
-
-                            <div style="display:flex; gap:6px;">
-                                <select id="foodCatInput" class="whimsical-folder-select" style="max-width:125px;">
-                                    <option value="fats">🧈 Healthy Fats</option>
-                                    <option value="grains">🌾 Grains</option>
-                                    <option value="veggies" selected>🥕 Veggies</option>
-                                    <option value="fruits">🍌 Fruits</option>
-                                </select>
-                                <input type="text" id="foodNameInput" class="webhub-input" placeholder="Food name (e.g. Broccoli)">
-                            </div>
-
-                            <div>
-                                <div style="font-size:10.5px; font-weight:700; color:var(--text-muted); margin-bottom:5px;">
-                                    TAP NUTRIENTS THIS FOOD CONTAINS:
-                                </div>
-                                <div class="ingredient-pills-wrap" id="foodNutrientMapPills"></div>
-                            </div>
-
-                            <div style="display:flex; gap:6px;">
-                                <button type="button" class="add-note-btn" style="flex:1;" onclick="saveCustomBabyFood()" id="saveFoodBtn">Save Food</button>
-                                <button type="button" class="sheet-btn delete" style="display:none; padding:7px 12px; border-radius:999px;" onclick="deleteEditingBabyFood()" id="deleteFoodBtn">🗑️ Delete</button>
-                            </div>
-
-                            <!-- Add Custom Nutrient Section -->
-                            <div style="border-top:1px dashed rgba(130,120,116,0.3); padding-top:10px; margin-top:2px; display:flex; flex-direction:column; gap:6px;">
-                                <span style="font-size:10.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">➕ Add Custom Nutrient Tag</span>
-                                <div style="display:flex; gap:6px;">
-                                    <input type="text" id="customNutrientInput" class="webhub-input" placeholder="e.g. 🧬 Zinc or 🐟 Omega-3">
-                                    <button type="button" class="add-note-btn" onclick="addCustomNutrientTag()">+ Tag</button>
-                                </div>
-                                <div class="ingredient-pills-wrap" id="customNutrientsManageList"></div>
-                            </div>
-                        </div>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Meal Checker</h3>
+                        <p class="card-subtitle" id="nutrientSelectedSub">Tap ingredients</p>
                     </div>
                 </div>
 
-                <!-- FEATURE: NOTES FOR HER -->
-                <div class="dropdown-feature-card open" id="user2NotesCard">
-                    <div class="dropdown-feature-header" onclick="toggleCardDropdown('user2NotesCard')">
-                        <div class="feature-header-left">
-                            <div class="feature-icon-badge">📝</div>
-                            <div class="feature-titles-group">
-                                <span class="feature-main-title">Notes</span>
-                                <span class="feature-sub-title" id="user2NotesSub">Quick notes & reminders</span>
-                            </div>
+                <!-- 3. Notes -->
+                <div class="compact-card" onclick="openFeatureModal('modal-user2Notes')">
+                    <div class="card-top">
+                        <div class="icon-badge">📝</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </div>
-                        <div class="feature-chevron">▼</div>
                     </div>
-
-                    <div class="dropdown-feature-body">
-                        <textarea id="user2SimpleNotesText" class="webhub-simple-notes" style="height: 130px; margin-top: 8px;" placeholder="Jot down notes, milestones, doctor questions, or daily reminders..." oninput="saveUser2SimpleNotes()"></textarea>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Notes</h3>
+                        <p class="card-subtitle" id="user2NotesSub">Quick reminders</p>
                     </div>
                 </div>
 
-                <!-- FEATURE: USER 2 MEAL PLAN -->
-                <div class="dropdown-feature-card open" id="user2MealPlanCard">
-                    <div class="dropdown-feature-header" onclick="toggleCardDropdown('user2MealPlanCard')">
-                        <div class="feature-header-left">
-                            <div class="feature-icon-badge">🥗</div>
-                            <div class="feature-titles-group">
-                                <span class="feature-main-title">Meal Plan</span>
-                                <span class="feature-sub-title" id="user2MealPlanSub">Private Drive File</span>
-                            </div>
-                        </div>
-                        <div class="feature-chevron">▼</div>
-                    </div>
-
-                    <div class="dropdown-feature-body">
-                        <div class="meal-plan-card-body">
-                            <div>
-                                <div style="font-size: 13px; font-weight: 700; color: var(--text-main);">Personal Meal Plan</div>
-                                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Stored privately in Google Drive</div>
-                            </div>
-                            <button id="user2MealPlanBtn" class="meal-plan-open-btn" onclick="openMealPlan(2)">
-                                ↗ Open Plan
-                            </button>
+                <!-- 4. Meal Plan -->
+                <div class="compact-card" onclick="openMealPlan(2)">
+                    <div class="card-top">
+                        <div class="icon-badge">🥗</div>
+                        <div class="card-arrow">
+                            <span style="font-size:10px; font-weight:800;">↗</span>
                         </div>
                     </div>
-                </div>
-                
-                <!-- FEATURE 2: WISHLIST -->
-                <div class="dropdown-feature-card open" id="wishlistCard">
-                    <div class="dropdown-feature-header" onclick="toggleWishlistDropdown()">
-                        <div class="feature-header-left">
-                            <div class="feature-icon-badge">📚</div>
-                            <div class="feature-titles-group">
-                                <span class="feature-main-title">Wishlist</span>
-                                <span class="feature-sub-title" id="wishlistSub">0 items</span>
-                            </div>
-                        </div>
-                        <div class="feature-chevron">▼</div>
-                    </div>
-
-                    <div class="dropdown-feature-body">
-                        <div class="adhu-card-toolbar">
-                            <div class="wishlist-format-toolbar">
-                                <button class="wishlist-format-btn btn-large-link" onmousedown="openWishlistLinkModal(event)" title="Add Hyperlink">🔗</button>
-                                <button class="wishlist-format-btn" onmousedown="applyWishlistFormat(event, 'insertUnorderedList')" title="Bullet Points">•</button>
-                                <button class="wishlist-format-btn bold" onmousedown="applyWishlistFormat(event, 'bold')" title="Bold">B</button>
-                                <button class="wishlist-format-btn italic" onmousedown="applyWishlistFormat(event, 'italic')" title="Italic">I</button>
-                                <button class="wishlist-format-btn strike" onmousedown="applyWishlistFormat(event, 'strikeThrough')" title="Strikethrough">S</button>
-                                <button class="wishlist-format-btn" onmousedown="cycleWishlistColor(event)" title="Cycle Card Color">🎨</button>
-                            </div>
-
-                            <button class="wishlist-clear-btn" onclick="deleteCheckedWishlistItems()" title="Delete Selected Items">
-                                🗑️
-                            </button>
-                        </div>
-
-                        <div id="wishlistBlocksContainer" style="display:flex; flex-direction:column; gap:4px;"></div>
-
-                        <button class="add-note-btn" style="width: 100%; margin-top: 6px;" onclick="addWishlistBlock()">
-                            <span>+</span> Add New Line
-                        </button>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Meal Plan</h3>
+                        <p class="card-subtitle" id="user2MealPlanSub">Private Drive File</p>
                     </div>
                 </div>
 
-                <!-- FEATURE 3: CARTOONS TIER LIST -->
-                <div class="dropdown-feature-card open" id="cartoonsTierCard">
-                    <div class="dropdown-feature-header" onclick="toggleCartoonsTierDropdown()">
-                        <div class="feature-header-left">
-                            <div class="feature-icon-badge">📺</div>
-                            <div class="feature-titles-group">
-                                <span class="feature-main-title">Cartoons Tier List</span>
-                                <span class="feature-sub-title" id="cartoonsCountSub">0 cartoons</span>
-                            </div>
+                <!-- 5. Wishlist -->
+                <div class="compact-card" onclick="openFeatureModal('modal-wishlist')">
+                    <div class="card-top">
+                        <div class="icon-badge">📚</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </div>
-                        <div class="feature-chevron">▼</div>
                     </div>
-
-                    <div class="dropdown-feature-body">
-                        <div class="tier-board">
-                            <div class="tier-row">
-                                <div class="tier-badge badge-s">S</div>
-                                <div class="tier-items-wrap" id="tier-wrap-S"></div>
-                            </div>
-                            <div class="tier-row">
-                                <div class="tier-badge badge-a">A</div>
-                                <div class="tier-items-wrap" id="tier-wrap-A"></div>
-                            </div>
-                            <div class="tier-row">
-                                <div class="tier-badge badge-b">B</div>
-                                <div class="tier-items-wrap" id="tier-wrap-B"></div>
-                            </div>
-                            <div class="tier-row">
-                                <div class="tier-badge badge-c">C</div>
-                                <div class="tier-items-wrap" id="tier-wrap-C"></div>
-                            </div>
-                            <div class="tier-row">
-                                <div class="tier-badge badge-d">D</div>
-                                <div class="tier-items-wrap" id="tier-wrap-D"></div>
-                            </div>
-                        </div>
-
-                        <div class="tier-input-bar">
-                            <input type="text" id="newCartoonName" class="tier-input" placeholder="Item name..." onkeypress="if(event.key==='Enter') addCartoonItem()">
-                            <select id="newCartoonTier" class="tier-select">
-                                <option value="S">S</option>
-                                <option value="A">A</option>
-                                <option value="B">B</option>
-                                <option value="C">C</option>
-                                <option value="D">D</option>
-                            </select>
-                            <button class="add-note-btn" onclick="addCartoonItem()">+ Add</button>
-                        </div>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Wishlist</h3>
+                        <p class="card-subtitle" id="wishlistSub">0 items</p>
                     </div>
                 </div>
 
+                <!-- 6. Cartoons Tier List -->
+                <div class="compact-card" onclick="openFeatureModal('modal-cartoons')">
+                    <div class="card-top">
+                        <div class="icon-badge">📺</div>
+                        <div class="card-arrow">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <h3 class="card-heading">Cartoons Tier List</h3>
+                        <p class="card-subtitle" id="cartoonsCountSub">0 cartoons</p>
+                    </div>
+                </div>
             </div>
         </main>
 
+    </div>
+
+    <!-- FEATURE MODALS FOR USER 1 & USER 2 BENTO TILES -->
+
+    <!-- MODAL: BOOKS OVERVIEW -->
+    <div class="modal-overlay" id="modal-booksOverview" onclick="closeFeatureModal('modal-booksOverview', event)">
+        <div class="modal-sheet feature-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:19px;">📖</span>
+                    <h3 class="modal-title">Books Overview</h3>
+                </div>
+                <button class="drawer-close-btn" onclick="closeFeatureModal('modal-booksOverview')">✕</button>
+            </div>
+            <div id="booksOverviewContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            <button class="add-note-btn" style="width: 100%; margin-top: 4px;" onclick="addBookOverview()">
+                <span>+</span> Add Book Overview
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: WORKOUT HUB -->
+    <div class="modal-overlay" id="modal-workout" onclick="closeFeatureModal('modal-workout', event)">
+        <div class="modal-sheet feature-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:19px;">💪</span>
+                    <h3 class="modal-title">Workout Hub</h3>
+                </div>
+                <button class="drawer-close-btn" onclick="closeFeatureModal('modal-workout')">✕</button>
+            </div>
+
+            <div class="webhub-subtabs" style="margin-top:0;">
+                <button class="webhub-subtab-btn active" id="subtabSitesBtn" onclick="switchWorkoutSubtab('sites')">🔗 Websites</button>
+                <button class="webhub-subtab-btn" id="subtabMediaBtn" onclick="switchWorkoutSubtab('media')">📱 YouTube / Insta</button>
+                <button class="webhub-subtab-btn" id="subtabNotesBtn" onclick="switchWorkoutSubtab('notes')">📝 Notes</button>
+            </div>
+
+            <div class="webhub-panel" id="workoutPanelSites">
+                <div class="webhub-input-row">
+                    <input type="text" id="newSiteName" class="webhub-input" placeholder="Site name (e.g. Workout Plans)">
+                    <input type="url" id="newSiteUrl" class="webhub-input" placeholder="URL (https://...)">
+                    <button class="add-note-btn" onclick="addWorkoutSite()">+ Add</button>
+                </div>
+                <div class="webhub-badges-grid" id="workoutSitesList"></div>
+            </div>
+
+            <div class="webhub-panel" id="workoutPanelMedia" style="display:none;">
+                <div class="webhub-input-row">
+                    <input type="text" id="newMediaTitle" class="webhub-input" placeholder="Video/Reel title (e.g. Squat Form)">
+                    <input type="url" id="newMediaUrl" class="webhub-input" placeholder="YouTube/Insta link...">
+                    <button class="add-note-btn" onclick="addWorkoutMedia()">+ Add</button>
+                </div>
+                <div class="webhub-badges-grid" id="workoutMediaList"></div>
+            </div>
+
+            <div class="webhub-panel" id="workoutPanelNotes" style="display:none;">
+                <textarea id="workoutSimpleNotesText" class="webhub-simple-notes" style="height:150px;" placeholder="Jot down workout splits, routine plans, reps, weights or reminders..." oninput="saveWorkoutSimpleNotes()"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: WHIMSICAL WEBSITES -->
+    <div class="modal-overlay" id="modal-whimsical" onclick="closeFeatureModal('modal-whimsical', event)">
+        <div class="modal-sheet feature-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:19px;">✨</span>
+                    <h3 class="modal-title">Whimsical Websites</h3>
+                </div>
+                <button class="drawer-close-btn" onclick="closeFeatureModal('modal-whimsical')">✕</button>
+            </div>
+
+            <div class="whimsical-top-controls" style="margin-top:0;">
+                <button class="surprise-me-btn" onclick="launchRandomWhimsicalSite()" title="Open a random whimsical site!">
+                    🎲 Surprise Me!
+                </button>
+                <button class="new-folder-action-btn" onclick="promptCreateFolder()">
+                    📁 + New Folder
+                </button>
+            </div>
+
+            <div class="whimsical-add-bar">
+                <select id="whimsicalFolderSelect" class="whimsical-folder-select"></select>
+                <input type="url" id="newWhimsicalUrl" class="webhub-input" placeholder="Paste website URL..." onkeypress="if(event.key==='Enter') addWhimsicalSiteToFolder()">
+                <button class="add-note-btn" onclick="addWhimsicalSiteToFolder()">+ Add</button>
+            </div>
+
+            <div class="whimsical-folders-stack" id="whimsicalFoldersContainer"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: MILK TRACKER -->
+    <div class="modal-overlay" id="modal-milk" onclick="closeFeatureModal('modal-milk', event)">
+        <div class="modal-sheet feature-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:19px;">🍼</span>
+                    <h3 class="modal-title">Milk Tracker</h3>
+                </div>
+                <button class="drawer-close-btn" onclick="closeFeatureModal('modal-milk')">✕</button>
+            </div>
+
+            <div class="milk-progress-box">
+                <div class="milk-metrics-row">
+                    <div>
+                        <span style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Consumed</span>
+                        <div class="milk-total-current"><span id="milkTotalVal">0</span> <small style="font-size:14px; font-weight:600;">ml</small></div>
+                    </div>
+                    <div class="milk-targets-sub">
+                        Min: <strong>600 ml</strong><br>
+                        Max: <strong>900 ml</strong>
+                    </div>
+                </div>
+
+                <div class="milk-bar-track">
+                    <div class="milk-bar-fill" id="milkProgressBar" style="width: 0%;"></div>
+                </div>
+
+                <div class="milk-pct-tags">
+                    <div class="milk-pct-pill">
+                        <span style="color:var(--text-muted);">Min Goal:</span>
+                        <strong id="milkMinPct" style="color: #FF9800;">0%</strong>
+                    </div>
+                    <div class="milk-pct-pill">
+                        <span style="color:var(--text-muted);">Max Goal:</span>
+                        <strong id="milkMaxPct" style="color: #2E7D32;">0%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="milk-input-bar">
+                <input type="number" id="milkInputVal" class="milk-input" placeholder="Amount (ml)..." min="1" step="5" onkeypress="if(event.key==='Enter') addMilkEntry()">
+                <button class="add-note-btn" onclick="addMilkEntry()">+ Log</button>
+            </div>
+
+            <div class="milk-quick-pills">
+                <span class="milk-pill-btn" onclick="logQuickMilk(60)">+60 ml</span>
+                <span class="milk-pill-btn" onclick="logQuickMilk(90)">+90 ml</span>
+                <span class="milk-pill-btn" onclick="logQuickMilk(120)">+120 ml</span>
+                <span class="milk-pill-btn" onclick="logQuickMilk(150)">+150 ml</span>
+                <span class="milk-pill-btn" onclick="logQuickMilk(180)">+180 ml</span>
+            </div>
+
+            <div class="milk-chips-history" id="milkChipsHistory"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: MEAL NUTRIENT CHECKER -->
+    <div class="modal-overlay" id="modal-nutrient" onclick="closeFeatureModal('modal-nutrient', event)">
+        <div class="modal-sheet feature-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:19px;">🥣</span>
+                    <h3 class="modal-title">Meal Nutrient Checker</h3>
+                </div>
+                <button class="drawer-close-btn" onclick="closeFeatureModal('modal-nutrient')">✕</button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:11px; font-weight:700; color:var(--text-muted);">TAP INGREDIENTS FED:</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button type="button" class="folder-tool-btn" style="color:var(--primary); opacity:1; font-weight:700;" onclick="toggleFoodManageMode()" id="toggleFoodEditBtn">✏️ Edit Foods</button>
+                    <button type="button" class="folder-tool-btn" style="color:#E53935; opacity:1; font-weight:700;" onclick="clearSelectedIngredients()">Clear ✕</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="nutrient-cat-label">🧈 Healthy Fats</div>
+                <div class="ingredient-pills-wrap" id="pills-fats"></div>
+
+                <div class="nutrient-cat-label">🌾 Cereals / Grains</div>
+                <div class="ingredient-pills-wrap" id="pills-grains"></div>
+
+                <div class="nutrient-cat-label">🥕 Veggies</div>
+                <div class="ingredient-pills-wrap" id="pills-veggies"></div>
+
+                <div class="nutrient-cat-label">🍌 Fruits</div>
+                <div class="ingredient-pills-wrap" id="pills-fruits"></div>
+            </div>
+
+            <div class="nutrient-meter-box">
+                <div style="font-size:10.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.4px;">
+                    Nutrients Covered in This Meal:
+                </div>
+                <div class="nutrient-badges-grid" id="nutrientBadgesGrid"></div>
+            </div>
+
+            <button type="button" class="new-folder-action-btn" style="width:100%; justify-content:center;" onclick="toggleAddFoodDrawer()">
+                ➕ Add / Map Food & Nutrients
+            </button>
+
+            <div class="nutrient-editor-drawer" id="foodEditorDrawer" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:12px; font-weight:800; color:var(--primary);" id="foodFormHeading">ADD NEW FOOD</span>
+                    <button type="button" class="folder-tool-btn" style="opacity:1;" onclick="resetFoodForm()">Reset</button>
+                </div>
+
+                <div style="display:flex; gap:6px;">
+                    <select id="foodCatInput" class="whimsical-folder-select" style="max-width:125px;">
+                        <option value="fats">🧈 Healthy Fats</option>
+                        <option value="grains">🌾 Grains</option>
+                        <option value="veggies" selected>🥕 Veggies</option>
+                        <option value="fruits">🍌 Fruits</option>
+                    </select>
+                    <input type="text" id="foodNameInput" class="webhub-input" placeholder="Food name (e.g. Broccoli)">
+                </div>
+
+                <div>
+                    <div style="font-size:10.5px; font-weight:700; color:var(--text-muted); margin-bottom:5px;">
+                        TAP NUTRIENTS THIS FOOD CONTAINS:
+                    </div>
+                    <div class="ingredient-pills-wrap" id="foodNutrientMapPills"></div>
+                </div>
+
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="add-note-btn" style="flex:1;" onclick="saveCustomBabyFood()" id="saveFoodBtn">Save Food</button>
+                    <button type="button" class="sheet-btn delete" style="display:none; padding:7px 12px; border-radius:999px;" onclick="deleteEditingBabyFood()" id="deleteFoodBtn">🗑️ Delete</button>
+                </div>
+
+                <div style="border-top:1px dashed rgba(130,120,116,0.3); padding-top:10px; margin-top:2px; display:flex; flex-direction:column; gap:6px;">
+                    <span style="font-size:10.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">➕ Add Custom Nutrient Tag</span>
+                    <div style="display:flex; gap:6px;">
+                        <input type="text" id="customNutrientInput" class="webhub-input" placeholder="e.g. 🧬 Zinc or 🐟 Omega-3">
+                        <button type="button" class="add-note-btn" onclick="addCustomNutrientTag()">+ Tag</button>
+                    </div>
+                    <div class="ingredient-pills-wrap" id="customNutrientsManageList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: USER 2 NOTES -->
+    <div class="modal-overlay" id="modal-user2Notes" onclick="closeFeatureModal('modal-user2Notes', event)">
+        <div class="modal-sheet feature-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:19px;">📝</span>
+                    <h3 class="modal-title">Notes</h3>
+                </div>
+                <button class="drawer-close-btn" onclick="closeFeatureModal('modal-user2Notes')">✕</button>
+            </div>
+            <textarea id="user2SimpleNotesText" class="webhub-simple-notes" style="height: 220px;" placeholder="Jot down notes, milestones, doctor questions, or daily reminders..." oninput="saveUser2SimpleNotes()"></textarea>
+        </div>
+    </div>
+
+    <!-- MODAL: WISHLIST -->
+    <div class="modal-overlay" id="modal-wishlist" onclick="closeFeatureModal('modal-wishlist', event)">
+        <div class="modal-sheet feature-modal-sheet" id="wishlistCard" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:19px;">📚</span>
+                    <h3 class="modal-title">Wishlist</h3>
+                </div>
+                <button class="drawer-close-btn" onclick="closeFeatureModal('modal-wishlist')">✕</button>
+            </div>
+
+            <div class="adhu-card-toolbar" style="padding-top:0;">
+                <div class="wishlist-format-toolbar">
+                    <button class="wishlist-format-btn btn-large-link" onmousedown="openWishlistLinkModal(event)" title="Add Hyperlink">🔗</button>
+                    <button class="wishlist-format-btn" onmousedown="applyWishlistFormat(event, 'insertUnorderedList')" title="Bullet Points">•</button>
+                    <button class="wishlist-format-btn bold" onmousedown="applyWishlistFormat(event, 'bold')" title="Bold">B</button>
+                    <button class="wishlist-format-btn italic" onmousedown="applyWishlistFormat(event, 'italic')" title="Italic">I</button>
+                    <button class="wishlist-format-btn strike" onmousedown="applyWishlistFormat(event, 'strikeThrough')" title="Strikethrough">S</button>
+                    <button class="wishlist-format-btn" onmousedown="cycleWishlistColor(event)" title="Cycle Card Color">🎨</button>
+                </div>
+
+                <button class="wishlist-clear-btn" onclick="deleteCheckedWishlistItems()" title="Delete Selected Items">
+                    🗑️
+                </button>
+            </div>
+
+            <div id="wishlistBlocksContainer" style="display:flex; flex-direction:column; gap:4px;"></div>
+
+            <button class="add-note-btn" style="width: 100%; margin-top: 6px;" onclick="addWishlistBlock()">
+                <span>+</span> Add New Line
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: CARTOONS TIER LIST -->
+    <div class="modal-overlay" id="modal-cartoons" onclick="closeFeatureModal('modal-cartoons', event)">
+        <div class="modal-sheet feature-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:19px;">📺</span>
+                    <h3 class="modal-title">Cartoons Tier List</h3>
+                </div>
+                <button class="drawer-close-btn" onclick="closeFeatureModal('modal-cartoons')">✕</button>
+            </div>
+
+            <div class="tier-board">
+                <div class="tier-row">
+                    <div class="tier-badge badge-s">S</div>
+                    <div class="tier-items-wrap" id="tier-wrap-S"></div>
+                </div>
+                <div class="tier-row">
+                    <div class="tier-badge badge-a">A</div>
+                    <div class="tier-items-wrap" id="tier-wrap-A"></div>
+                </div>
+                <div class="tier-row">
+                    <div class="tier-badge badge-b">B</div>
+                    <div class="tier-items-wrap" id="tier-wrap-B"></div>
+                </div>
+                <div class="tier-row">
+                    <div class="tier-badge badge-c">C</div>
+                    <div class="tier-items-wrap" id="tier-wrap-C"></div>
+                </div>
+                <div class="tier-row">
+                    <div class="tier-badge badge-d">D</div>
+                    <div class="tier-items-wrap" id="tier-wrap-D"></div>
+                </div>
+            </div>
+
+            <div class="tier-input-bar">
+                <input type="text" id="newCartoonName" class="tier-input" placeholder="Item name..." onkeypress="if(event.key==='Enter') addCartoonItem()">
+                <select id="newCartoonTier" class="tier-select">
+                    <option value="S">S</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+                <button class="add-note-btn" onclick="addCartoonItem()">+ Add</button>
+            </div>
+        </div>
     </div>
 
     <!-- CARTOON LONG-PRESS ACTION SHEET -->
@@ -3004,10 +3083,10 @@
             if (inp1) inp1.value = url1;
             if (inp2) inp2.value = url2;
 
-            const btn1 = document.getElementById('user1MealPlanBtn');
-            const btn2 = document.getElementById('user2MealPlanBtn');
-            if (btn1) btn1.innerText = url1 ? '↗ Open Plan' : '⚙️ Configure Link';
-            if (btn2) btn2.innerText = url2 ? '↗ Open Plan' : '⚙️ Configure Link';
+            const sub1 = document.getElementById('user1MealPlanSub');
+            const sub2 = document.getElementById('user2MealPlanSub');
+            if (sub1) sub1.innerText = url1 ? 'Open Drive Plan ↗' : 'Tap to set Drive link';
+            if (sub2) sub2.innerText = url2 ? 'Open Drive Plan ↗' : 'Tap to set Drive link';
         }
 
         function saveMealPlanLinks() {
@@ -3019,10 +3098,10 @@
             localStorage.setItem('lc_mealplan_url_1', url1);
             localStorage.setItem('lc_mealplan_url_2', url2);
 
-            const btn1 = document.getElementById('user1MealPlanBtn');
-            const btn2 = document.getElementById('user2MealPlanBtn');
-            if (btn1) btn1.innerText = url1 ? '↗ Open Plan' : '⚙️ Configure Link';
-            if (btn2) btn2.innerText = url2 ? '↗ Open Plan' : '⚙️ Configure Link';
+            const sub1 = document.getElementById('user1MealPlanSub');
+            const sub2 = document.getElementById('user2MealPlanSub');
+            if (sub1) sub1.innerText = url1 ? 'Open Drive Plan ↗' : 'Tap to set Drive link';
+            if (sub2) sub2.innerText = url2 ? 'Open Drive Plan ↗' : 'Tap to set Drive link';
         }
 
         function openMealPlan(profileNum) {
@@ -3035,6 +3114,18 @@
                     const inp = document.getElementById('mealPlanUrl' + profileNum);
                     if (inp) inp.focus();
                 }, 200);
+            }
+        }
+
+        function openFeatureModal(modalId) {
+            const m = document.getElementById(modalId);
+            if (m) m.classList.add('open');
+        }
+
+        function closeFeatureModal(modalId, e) {
+            if (!e || e.target.id === modalId || e.target.classList.contains('drawer-close-btn')) {
+                const m = document.getElementById(modalId);
+                if (m) m.classList.remove('open');
             }
         }
 
