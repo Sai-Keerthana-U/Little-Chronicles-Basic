@@ -2241,6 +2241,79 @@
     transform: scale(1.03);
 }
 
+.ing-pill-wrap {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-subtle);
+    border: var(--card-border);
+    border-radius: 999px;
+    overflow: hidden;
+    transition: all 0.15s ease;
+}
+
+.ing-pill-wrap.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 2px 6px rgba(148, 93, 76, 0.25);
+}
+
+.ing-pill-wrap .ing-pill-btn {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.ing-pill-wrap.selected .ing-pill-btn {
+    color: #FFFFFF;
+}
+
+.ing-edit-mini-btn {
+    background: transparent;
+    border: none;
+    border-left: 1px solid rgba(130, 120, 116, 0.25);
+    padding: 4px 7px 4px 5px;
+    font-size: 10px;
+    cursor: pointer;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+}
+
+.ing-pill-wrap.selected .ing-edit-mini-btn {
+    color: rgba(255, 255, 255, 0.85);
+    border-left-color: rgba(255, 255, 255, 0.3);
+}
+
+.nutrient-editor-drawer {
+    background: var(--surface-subtle);
+    border: 1px dashed var(--primary);
+    border-radius: var(--radius-inner);
+    padding: 12px;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nut-map-pill {
+    background: var(--surface-card);
+    border: var(--card-border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.nut-map-pill.checked {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+}
+
     </style>
 </head>
 <body>
@@ -2657,7 +2730,7 @@
                     </div>
                 </div>
 
-                <!-- FEATURE: SMART MEAL NUTRIENT BUILDER -->
+                <!-- FEATURE: SMART MEAL NUTRIENT BUILDER (FULLY EDITABLE) -->
                 <div class="dropdown-feature-card open" id="nutrientBuilderCard">
                     <div class="dropdown-feature-header" onclick="toggleCardDropdown('nutrientBuilderCard')">
                         <div class="feature-header-left">
@@ -2671,9 +2744,12 @@
                     </div>
 
                     <div class="dropdown-feature-body">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-                            <span style="font-size:11px; font-weight:700; color:var(--text-muted);">SELECT INGREDIENTS FED:</span>
-                            <button class="folder-tool-btn" style="color:#E53935; opacity:1; font-weight:700;" onclick="clearSelectedIngredients()">Clear All ✕</button>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; gap:6px; flex-wrap:wrap;">
+                            <span style="font-size:11px; font-weight:700; color:var(--text-muted);">TAP INGREDIENTS FED:</span>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <button type="button" class="folder-tool-btn" style="color:var(--primary); opacity:1; font-weight:700;" onclick="toggleFoodManageMode()" id="toggleFoodEditBtn">✏️ Edit Foods</button>
+                                <button type="button" class="folder-tool-btn" style="color:#E53935; opacity:1; font-weight:700;" onclick="clearSelectedIngredients()">Clear ✕</button>
+                            </div>
                         </div>
 
                         <div>
@@ -2695,6 +2771,51 @@
                                 Nutrients Covered in This Meal:
                             </div>
                             <div class="nutrient-badges-grid" id="nutrientBadgesGrid"></div>
+                        </div>
+
+                        <!-- Toggle Button for Adding / Mapping Foods & Custom Nutrients -->
+                        <button type="button" class="new-folder-action-btn" style="width:100%; justify-content:center;" onclick="toggleAddFoodDrawer()">
+                            ➕ Add / Map Food & Nutrients
+                        </button>
+
+                        <!-- Collapsible Add/Edit Food & Custom Nutrient Drawer -->
+                        <div class="nutrient-editor-drawer" id="foodEditorDrawer" style="display:none;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-size:12px; font-weight:800; color:var(--primary);" id="foodFormHeading">ADD NEW FOOD</span>
+                                <button type="button" class="folder-tool-btn" style="opacity:1;" onclick="resetFoodForm()">Reset</button>
+                            </div>
+
+                            <div style="display:flex; gap:6px;">
+                                <select id="foodCatInput" class="whimsical-folder-select" style="max-width:125px;">
+                                    <option value="fats">🧈 Healthy Fats</option>
+                                    <option value="grains">🌾 Grains</option>
+                                    <option value="veggies" selected>🥕 Veggies</option>
+                                    <option value="fruits">🍌 Fruits</option>
+                                </select>
+                                <input type="text" id="foodNameInput" class="webhub-input" placeholder="Food name (e.g. Broccoli)">
+                            </div>
+
+                            <div>
+                                <div style="font-size:10.5px; font-weight:700; color:var(--text-muted); margin-bottom:5px;">
+                                    TAP NUTRIENTS THIS FOOD CONTAINS:
+                                </div>
+                                <div class="ingredient-pills-wrap" id="foodNutrientMapPills"></div>
+                            </div>
+
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" class="add-note-btn" style="flex:1;" onclick="saveCustomBabyFood()" id="saveFoodBtn">Save Food</button>
+                                <button type="button" class="sheet-btn delete" style="display:none; padding:7px 12px; border-radius:999px;" onclick="deleteEditingBabyFood()" id="deleteFoodBtn">🗑️ Delete</button>
+                            </div>
+
+                            <!-- Add Custom Nutrient Section -->
+                            <div style="border-top:1px dashed rgba(130,120,116,0.3); padding-top:10px; margin-top:2px; display:flex; flex-direction:column; gap:6px;">
+                                <span style="font-size:10.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">➕ Add Custom Nutrient Tag</span>
+                                <div style="display:flex; gap:6px;">
+                                    <input type="text" id="customNutrientInput" class="webhub-input" placeholder="e.g. 🧬 Zinc or 🐟 Omega-3">
+                                    <button type="button" class="add-note-btn" onclick="addCustomNutrientTag()">+ Tag</button>
+                                </div>
+                                <div class="ingredient-pills-wrap" id="customNutrientsManageList"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -4828,6 +4949,7 @@
             saveWorkoutData();
             saveWhimsicalFolders();
             saveMealPlanLinks();
+            saveNutrientBuilderData();
             syncAllWishlistBlocks();
 
             const payload = getFullPayload();
@@ -4895,6 +5017,8 @@
                 workoutMedia,
                 workoutSimpleNotes,
                 whimsicalFolders,
+                babyFoodDB,
+                nutrientLabels,
                 mealPlanUrl1: localStorage.getItem('lc_mealplan_url_1') || '',
                 mealPlanUrl2: localStorage.getItem('lc_mealplan_url_2') || '',
                 profileName1: localStorage.getItem('lc_profile_name_1') || 'User 1',
@@ -4989,6 +5113,14 @@
                         whimsicalFolders = [{ id: 'wf_migrated', name: 'General', open: true, sites: data.whimsicalSites }];
                     }
 
+                    if (data.babyFoodDB) {
+                        babyFoodDB = data.babyFoodDB;
+                        localStorage.setItem('lc_baby_food_db', JSON.stringify(babyFoodDB));
+                    }
+                    if (data.nutrientLabels) {
+                        nutrientLabels = data.nutrientLabels;
+                        localStorage.setItem('lc_baby_nutrients', JSON.stringify(nutrientLabels));
+                    }
                     if (data.mealPlanUrl1) localStorage.setItem('lc_mealplan_url_1', data.mealPlanUrl1);
                     if (data.mealPlanUrl2) localStorage.setItem('lc_mealplan_url_2', data.mealPlanUrl2);
 
@@ -5013,6 +5145,7 @@
                     loadMilkData();
                     loadWorkoutData();
                     loadWhimsicalFolders();
+                    initNutrientBuilder();
 
                     statusEl.innerText = '✓ Restored successfully!';
                     statusEl.style.color = '#2E7D32';
@@ -5073,8 +5206,8 @@
             initNutrientBuilder();
         });
 
-        // Smart Meal Nutrient Builder (Including Ghee / Healthy Fats + All 20 Custom Baby Foods)
-        const BABY_FOOD_DB = {
+        // Smart Meal Nutrient Builder (Fully Editable + LocalStorage Persistence)
+        const DEFAULT_BABY_FOOD_DB = {
             fats: [
                 { name: 'Ghee', nutrients: ['fats', 'energy'] }
             ],
@@ -5106,35 +5239,237 @@
             ]
         };
 
-        const NUTRIENT_LABELS = [
-            { key: 'fats', label: '🧠 Healthy Fats' },
-            { key: 'protein', label: '💪 Protein' },
-            { key: 'iron', label: '🩸 Iron' },
-            { key: 'calcium', label: '🦴 Calcium' },
-            { key: 'fiber', label: '🌾 Fiber' },
-            { key: 'vita', label: '👁️ Vitamin A' },
-            { key: 'vitc', label: '🍊 Vitamin C' },
-            { key: 'potassium', label: '🍌 Potassium' },
-            { key: 'energy', label: '⚡ Energy / Carbs' },
-            { key: 'hydration', label: '💧 Hydration' }
+        const DEFAULT_NUTRIENT_LABELS = [
+            { key: 'fats', label: '🧠 Healthy Fats', custom: false },
+            { key: 'protein', label: '💪 Protein', custom: false },
+            { key: 'iron', label: '🩸 Iron', custom: false },
+            { key: 'calcium', label: '🦴 Calcium', custom: false },
+            { key: 'fiber', label: '🌾 Fiber', custom: false },
+            { key: 'vita', label: '👁️ Vitamin A', custom: false },
+            { key: 'vitc', label: '🍊 Vitamin C', custom: false },
+            { key: 'potassium', label: '🍌 Potassium', custom: false },
+            { key: 'energy', label: '⚡ Energy / Carbs', custom: false },
+            { key: 'hydration', label: '💧 Hydration', custom: false }
         ];
 
+        let babyFoodDB = JSON.parse(JSON.stringify(DEFAULT_BABY_FOOD_DB));
+        let nutrientLabels = JSON.parse(JSON.stringify(DEFAULT_NUTRIENT_LABELS));
         let selectedBabyIngredients = new Set();
+        let foodManageMode = false;
+        let editingFoodTarget = null; // { cat, index }
+        let formMappedNutrients = new Set();
+
+        function loadNutrientBuilderData() {
+            try {
+                const savedDB = localStorage.getItem('lc_baby_food_db');
+                if (savedDB) babyFoodDB = JSON.parse(savedDB);
+                const savedNuts = localStorage.getItem('lc_baby_nutrients');
+                if (savedNuts) nutrientLabels = JSON.parse(savedNuts);
+            } catch (e) {}
+        }
+
+        function saveNutrientBuilderData() {
+            try {
+                localStorage.setItem('lc_baby_food_db', JSON.stringify(babyFoodDB));
+                localStorage.setItem('lc_baby_nutrients', JSON.stringify(nutrientLabels));
+            } catch (e) {}
+        }
 
         function initNutrientBuilder() {
+            loadNutrientBuilderData();
+            renderAllFoodPills();
+            renderFormNutrientMapPills();
+            updateNutrientMeter();
+        }
+
+        function renderAllFoodPills() {
             ['fats', 'grains', 'veggies', 'fruits'].forEach(cat => {
                 const wrap = document.getElementById('pills-' + cat);
                 if (!wrap) return;
                 wrap.innerHTML = '';
-                BABY_FOOD_DB[cat].forEach(item => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'ing-pill-btn' + (selectedBabyIngredients.has(item.name) ? ' selected' : '');
-                    btn.innerText = item.name;
-                    btn.onclick = () => toggleBabyIngredient(item.name);
-                    wrap.appendChild(btn);
+                (babyFoodDB[cat] || []).forEach((item, idx) => {
+                    const isSel = selectedBabyIngredients.has(item.name);
+                    if (foodManageMode) {
+                        const pillWrap = document.createElement('div');
+                        pillWrap.className = 'ing-pill-wrap' + (isSel ? ' selected' : '');
+
+                        const mainBtn = document.createElement('button');
+                        mainBtn.type = 'button';
+                        mainBtn.className = 'ing-pill-btn';
+                        mainBtn.innerText = item.name;
+                        mainBtn.onclick = () => toggleBabyIngredient(item.name);
+
+                        const editBtn = document.createElement('button');
+                        editBtn.type = 'button';
+                        editBtn.className = 'ing-edit-mini-btn';
+                        editBtn.title = 'Edit food & nutrients';
+                        editBtn.innerText = '✏️';
+                        editBtn.onclick = (e) => {
+                            e.stopPropagation();
+                            openEditFoodForm(cat, idx);
+                        };
+
+                        pillWrap.appendChild(mainBtn);
+                        pillWrap.appendChild(editBtn);
+                        wrap.appendChild(pillWrap);
+                    } else {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'ing-pill-btn' + (isSel ? ' selected' : '');
+                        btn.innerText = item.name;
+                        btn.onclick = () => toggleBabyIngredient(item.name);
+                        wrap.appendChild(btn);
+                    }
                 });
             });
+        }
+
+        function toggleFoodManageMode() {
+            foodManageMode = !foodManageMode;
+            const btn = document.getElementById('toggleFoodEditBtn');
+            if (btn) btn.innerText = foodManageMode ? '✓ Done Editing' : '✏️ Edit Foods';
+            renderAllFoodPills();
+        }
+
+        function toggleAddFoodDrawer() {
+            const drawer = document.getElementById('foodEditorDrawer');
+            if (!drawer) return;
+            const isHidden = drawer.style.display === 'none';
+            drawer.style.display = isHidden ? 'flex' : 'none';
+            if (isHidden) {
+                renderFormNutrientMapPills();
+            }
+        }
+
+        function renderFormNutrientMapPills() {
+            const container = document.getElementById('foodNutrientMapPills');
+            if (!container) return;
+            container.innerHTML = '';
+            nutrientLabels.forEach(n => {
+                const pill = document.createElement('div');
+                pill.className = 'nut-map-pill' + (formMappedNutrients.has(n.key) ? ' checked' : '');
+                pill.innerText = (formMappedNutrients.has(n.key) ? '✓ ' : '+ ') + n.label;
+                pill.onclick = () => {
+                    if (formMappedNutrients.has(n.key)) formMappedNutrients.delete(n.key);
+                    else formMappedNutrients.add(n.key);
+                    renderFormNutrientMapPills();
+                };
+                container.appendChild(pill);
+            });
+
+            // Also render custom nutrients list with delete buttons
+            const manageList = document.getElementById('customNutrientsManageList');
+            if (manageList) {
+                const customs = nutrientLabels.filter(n => n.custom);
+                manageList.innerHTML = customs.map(c => `
+                    <span class="whimsical-chip" style="font-size:10.5px; padding:3px 8px;">
+                        ${c.label}
+                        <button type="button" class="webhub-chip-del" onclick="deleteCustomNutrientTag('${c.key}')">✕</button>
+                    </span>
+                `).join('');
+            }
+        }
+
+        function openEditFoodForm(cat, idx) {
+            const item = babyFoodDB[cat][idx];
+            if (!item) return;
+            editingFoodTarget = { cat, idx };
+            document.getElementById('foodEditorDrawer').style.display = 'flex';
+            document.getElementById('foodFormHeading').innerText = 'EDIT FOOD MAPPING';
+            document.getElementById('foodCatInput').value = cat;
+            document.getElementById('foodNameInput').value = item.name;
+            document.getElementById('saveFoodBtn').innerText = 'Update Food';
+            document.getElementById('deleteFoodBtn').style.display = 'inline-block';
+
+            formMappedNutrients = new Set(item.nutrients || []);
+            renderFormNutrientMapPills();
+            document.getElementById('foodEditorDrawer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetFoodForm() {
+            editingFoodTarget = null;
+            document.getElementById('foodFormHeading').innerText = 'ADD NEW FOOD';
+            document.getElementById('foodNameInput').value = '';
+            document.getElementById('saveFoodBtn').innerText = 'Save Food';
+            document.getElementById('deleteFoodBtn').style.display = 'none';
+            formMappedNutrients.clear();
+            renderFormNutrientMapPills();
+        }
+
+        function saveCustomBabyFood() {
+            const cat = document.getElementById('foodCatInput').value;
+            const name = document.getElementById('foodNameInput').value.trim();
+            if (!name) {
+                alert('Please enter a food name.');
+                return;
+            }
+            const mapped = Array.from(formMappedNutrients);
+
+            if (editingFoodTarget) {
+                const oldItem = babyFoodDB[editingFoodTarget.cat][editingFoodTarget.idx];
+                if (oldItem && selectedBabyIngredients.has(oldItem.name)) {
+                    selectedBabyIngredients.delete(oldItem.name);
+                    selectedBabyIngredients.add(name);
+                }
+                // Remove from old category and insert into target category
+                babyFoodDB[editingFoodTarget.cat].splice(editingFoodTarget.idx, 1);
+                if (!babyFoodDB[cat]) babyFoodDB[cat] = [];
+                babyFoodDB[cat].push({ name, nutrients: mapped });
+            } else {
+                if (!babyFoodDB[cat]) babyFoodDB[cat] = [];
+                // Check if food already exists in category; if so update it
+                const existingIdx = babyFoodDB[cat].findIndex(f => f.name.toLowerCase() === name.toLowerCase());
+                if (existingIdx !== -1) {
+                    babyFoodDB[cat][existingIdx].nutrients = mapped;
+                } else {
+                    babyFoodDB[cat].push({ name, nutrients: mapped });
+                }
+            }
+
+            saveNutrientBuilderData();
+            resetFoodForm();
+            renderAllFoodPills();
+            updateNutrientMeter();
+        }
+
+        function deleteEditingBabyFood() {
+            if (!editingFoodTarget) return;
+            const item = babyFoodDB[editingFoodTarget.cat][editingFoodTarget.idx];
+            if (item && confirm(`Remove "${item.name}" from your food list?`)) {
+                selectedBabyIngredients.delete(item.name);
+                babyFoodDB[editingFoodTarget.cat].splice(editingFoodTarget.idx, 1);
+                saveNutrientBuilderData();
+                resetFoodForm();
+                renderAllFoodPills();
+                updateNutrientMeter();
+            }
+        }
+
+        function addCustomNutrientTag() {
+            const input = document.getElementById('customNutrientInput');
+            const rawLabel = input.value.trim();
+            if (!rawLabel) return;
+
+            const key = 'nut_' + rawLabel.toLowerCase().replace(/[^a-z0-9]/g, '') + '_' + Date.now().toString().slice(-4);
+            nutrientLabels.push({ key, label: rawLabel, custom: true });
+            formMappedNutrients.add(key);
+            input.value = '';
+
+            saveNutrientBuilderData();
+            renderFormNutrientMapPills();
+            updateNutrientMeter();
+        }
+
+        function deleteCustomNutrientTag(key) {
+            nutrientLabels = nutrientLabels.filter(n => n.key !== key);
+            formMappedNutrients.delete(key);
+            ['fats', 'grains', 'veggies', 'fruits'].forEach(cat => {
+                (babyFoodDB[cat] || []).forEach(item => {
+                    item.nutrients = (item.nutrients || []).filter(k => k !== key);
+                });
+            });
+            saveNutrientBuilderData();
+            renderFormNutrientMapPills();
             updateNutrientMeter();
         }
 
@@ -5144,12 +5479,14 @@
             } else {
                 selectedBabyIngredients.add(name);
             }
-            initNutrientBuilder();
+            renderAllFoodPills();
+            updateNutrientMeter();
         }
 
         function clearSelectedIngredients() {
             selectedBabyIngredients.clear();
-            initNutrientBuilder();
+            renderAllFoodPills();
+            updateNutrientMeter();
         }
 
         function updateNutrientMeter() {
@@ -5159,9 +5496,9 @@
 
             const activeNutrients = new Set();
             ['fats', 'grains', 'veggies', 'fruits'].forEach(cat => {
-                BABY_FOOD_DB[cat].forEach(item => {
+                (babyFoodDB[cat] || []).forEach(item => {
                     if (selectedBabyIngredients.has(item.name)) {
-                        item.nutrients.forEach(n => activeNutrients.add(n));
+                        (item.nutrients || []).forEach(n => activeNutrients.add(n));
                     }
                 });
             });
@@ -5174,7 +5511,7 @@
                 }
             }
 
-            grid.innerHTML = NUTRIENT_LABELS.map(n => {
+            grid.innerHTML = nutrientLabels.map(n => {
                 const isLit = activeNutrients.has(n.key);
                 return `<div class="nutrient-badge ${isLit ? 'active' : ''}">${n.label}</div>`;
             }).join('');
@@ -5233,4 +5570,3 @@ function calculateFeedingWindow() {
     </script>
 </body>
 </html>
-
