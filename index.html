@@ -2887,10 +2887,11 @@
                 <button class="drawer-close-btn" onclick="closeFeatureModal('modal-nutrient')">✕</button>
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span style="font-size:11px; font-weight:700; color:var(--text-muted);">TAP INGREDIENTS FED:</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; position:sticky; top:0; background:var(--surface-card); z-index:5; padding:4px 0; border-bottom:1px solid rgba(130,120,116,0.12);">
+                <span style="font-size:11px; font-weight:700; color:var(--text-muted);">TAP FED:</span>
                 <div style="display:flex; align-items:center; gap:8px;">
-                    <button type="button" class="folder-tool-btn" style="color:var(--primary); opacity:1; font-weight:700;" onclick="toggleFoodManageMode()" id="toggleFoodEditBtn">✏️ Edit Foods</button>
+                    <button type="button" class="folder-tool-btn" style="color:#2E7D32; opacity:1; font-weight:800; background:rgba(46,125,50,0.1); padding:4px 9px; border-radius:999px;" onclick="openNewFoodDrawer()">+ Add Food</button>
+                    <button type="button" class="folder-tool-btn" style="color:var(--primary); opacity:1; font-weight:700;" onclick="toggleFoodManageMode()" id="toggleFoodEditBtn">✏️ Edit</button>
                     <button type="button" class="folder-tool-btn" style="color:#E53935; opacity:1; font-weight:700;" onclick="clearSelectedIngredients()">Clear ✕</button>
                 </div>
             </div>
@@ -5480,6 +5481,19 @@
             renderAllFoodPills();
         }
 
+        function openNewFoodDrawer() {
+            const drawer = document.getElementById('foodEditorDrawer');
+            if (!drawer) return;
+            resetFoodForm();
+            drawer.style.display = 'flex';
+            renderFormNutrientMapPills();
+            setTimeout(() => {
+                drawer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const inp = document.getElementById('foodNameInput');
+                if (inp) inp.focus();
+            }, 60);
+        }
+
         function toggleAddFoodDrawer() {
             const drawer = document.getElementById('foodEditorDrawer');
             if (!drawer) return;
@@ -5487,6 +5501,11 @@
             drawer.style.display = isHidden ? 'flex' : 'none';
             if (isHidden) {
                 renderFormNutrientMapPills();
+                setTimeout(() => {
+                    drawer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    const inp = document.getElementById('foodNameInput');
+                    if (inp) inp.focus();
+                }, 60);
             }
         }
 
