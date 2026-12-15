@@ -2995,9 +2995,12 @@
                     <button class="wishlist-format-btn" onmousedown="cycleWishlistColor(event)" title="Cycle Card Color">🎨</button>
                 </div>
 
-                <button class="wishlist-clear-btn" onclick="deleteCheckedWishlistItems()" title="Delete Selected Items">
-                    🗑️
-                </button>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <button type="button" class="wishlist-format-btn" id="wlEditModeBtn" onclick="toggleWishlistEditMode()" style="background:var(--surface-subtle); border:var(--card-border); border-radius:999px; padding:5px 10px; font-size:11.5px; opacity:1;" title="Toggle Link Edit Mode">✏️ Edit</button>
+                    <button class="wishlist-clear-btn" onclick="deleteCheckedWishlistItems()" title="Delete Selected Items">
+                        🗑️
+                    </button>
+                </div>
             </div>
 
             <div id="wishlistBlocksContainer" style="display:flex; flex-direction:column; gap:4px;"></div>
@@ -4869,6 +4872,30 @@
             saveWishlistBlocks();
         }
 
+        let wishlistEditMode = false;
+
+        function toggleWishlistEditMode() {
+            wishlistEditMode = !wishlistEditMode;
+            const btn = document.getElementById('wlEditModeBtn');
+            if (btn) {
+                btn.innerText = wishlistEditMode ? '✓ Done' : '✏️ Edit';
+                btn.style.background = wishlistEditMode ? 'var(--primary)' : 'var(--surface-subtle)';
+                btn.style.color = wishlistEditMode ? '#FFFFFF' : 'var(--text-main)';
+            }
+            renderWishlistBlocks();
+        }
+
+        function handleWishlistEditorClick(e) {
+            if (wishlistEditMode) return;
+            const anchor = e.target.closest('a');
+            if (anchor && anchor.getAttribute('href')) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (document.activeElement) document.activeElement.blur();
+                window.open(anchor.href, '_blank', 'noopener,noreferrer');
+            }
+        }
+
         function renderWishlistBlocks() {
             const container = document.getElementById('wishlistBlocksContainer');
             if (!container) return;
@@ -4881,8 +4908,16 @@
                     <div class="todo-checkbox" style="${block.checked ? 'background: var(--primary); border-color: var(--primary); color: #fff;' : ''}" onclick="toggleWishlistBlockCheck('${block.id}')">
                         ${block.checked ? '✓' : ''}
                     </div>
-                    <div class="wl-block-editor" id="wl-block-${block.id}" contenteditable="true" oninput="updateWishlistBlockHtml('${block.id}')" onkeydown="handleBlockKeyDown(event, '${block.id}', ${index})" placeholder="Add item or note...">${block.html || ''}</div>
+                    <div class="wl-block-editor" id="wl-block-${block.id}" contenteditable="true" onclick="handleWishlistEditorClick(event)" oninput="updateWishlistBlockHtml('${block.id}')" onkeydown="handleBlockKeyDown(event, '${block.id}', ${index})" placeholder="Add item or note...">${block.html || ''}</div>
                 `;
+                // Prevent mobile browsers from forcing cursor mode when tapping links unless Edit mode is active
+                el.querySelectorAll('a').forEach(a => {
+                    if (!wishlistEditMode) {
+                        a.setAttribute('contenteditable', 'false');
+                    } else {
+                        a.removeAttribute('contenteditable');
+                    }
+                });
                 container.appendChild(el);
             });
             updateWishlistSubtitle();
@@ -5001,6 +5036,7 @@
 
             document.execCommand('insertHTML', false, `<a href="${url}" target="_blank" rel="noopener noreferrer">${displayName}</a>&nbsp;`);
             syncAllWishlistBlocks();
+            renderWishlistBlocks();
         }
 
         // Backup and Storage Management
