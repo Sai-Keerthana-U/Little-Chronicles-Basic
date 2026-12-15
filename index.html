@@ -2193,6 +2193,172 @@
 .feature-modal-sheet.wl-color-blue { background: var(--sticky-blue); }
 .feature-modal-sheet.wl-color-purple { background: var(--sticky-purple); }
 
+    
+/* Polished Modals, Forms & Button System */
+.webhub-input, .modal-input, .modal-select, .milk-input, .tier-input, .gap-time-input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: var(--surface-card);
+    border: 1px solid rgba(45, 39, 37, 0.12);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="dark"] .webhub-input,
+[data-theme="dark"] .modal-input,
+[data-theme="dark"] .modal-select,
+[data-theme="dark"] .milk-input,
+[data-theme="dark"] .tier-input {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.webhub-input:focus, .modal-input:focus, .modal-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.settings-section-card {
+    background: var(--surface-subtle);
+    padding: 14px;
+    border-radius: 14px;
+    border: var(--card-border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-section-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.settings-section-desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.profile-names-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.modal-save-btn {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.1px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 3px 10px rgba(45, 39, 37, 0.08);
+    transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    outline: none;
+}
+
+.modal-save-btn:active {
+    transform: scale(0.98);
+    opacity: 0.92;
+}
+
+.modal-save-btn.btn-drive {
+    background: #2E7D32;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(46, 125, 50, 0.22);
+}
+
+.modal-save-btn.btn-secondary {
+    background: var(--surface-card);
+    color: var(--text-main);
+    border: 1px solid rgba(45, 39, 37, 0.12);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] .modal-save-btn.btn-secondary {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.existing-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.existing-link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface-subtle);
+    border: var(--card-border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.existing-link-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.existing-link-del {
+    background: rgba(229, 57, 53, 0.1);
+    color: #E53935;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.drawer-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
     </style>
 </head>
 <body>
@@ -2970,70 +3136,78 @@
 
     <!-- MODAL: SETTINGS & BACKUP (WITH PRIVATE MEAL PLAN LINKS) -->
     <div class="modal-overlay" id="driveModal" onclick="closeDriveSettingsModal(event)">
-        <div class="modal-sheet" onclick="event.stopPropagation()">
+        <div class="modal-sheet feature-modal-sheet" onclick="event.stopPropagation()">
             <div class="modal-header">
-                <h3 class="modal-title">Settings & Backup</h3>
+                <div class="drawer-title-group">
+                    <span style="font-size: 19px;">⚙️</span>
+                    <h3 class="modal-title">Settings & Backup</h3>
+                </div>
                 <button class="drawer-close-btn" onclick="closeDriveSettingsModal()">✕</button>
             </div>
 
             <!-- Profile Display Names Customizer -->
-            <div style="background: var(--surface-subtle); padding: 12px; border-radius: var(--radius-inner); border: var(--card-border); display: flex; flex-direction: column; gap: 8px;">
-                <div style="font-size: 13px; font-weight: 700; color: var(--text-main);">Profile Display Names</div>
-                <div style="display: flex; gap: 8px;">
-                    <input type="text" id="customNameInput1" class="webhub-input" placeholder="Name for Profile 1" oninput="saveCustomProfileNames()">
-                    <input type="text" id="customNameInput2" class="webhub-input" placeholder="Name for Profile 2" oninput="saveCustomProfileNames()">
+            <div class="settings-section-card">
+                <div class="settings-section-title">👤 Profile Display Names</div>
+                <div class="profile-names-grid">
+                    <input type="text" id="customNameInput1" class="webhub-input" placeholder="Profile 1" oninput="saveCustomProfileNames()">
+                    <input type="text" id="customNameInput2" class="webhub-input" placeholder="Profile 2" oninput="saveCustomProfileNames()">
                 </div>
             </div>
 
-            <!-- Private Meal Plan Links Setup (Zero traces on GitHub) -->
-            <div style="background: var(--surface-subtle); padding: 12px; border-radius: var(--radius-inner); border: var(--card-border); display: flex; flex-direction: column; gap: 8px;">
-                <div style="font-size: 13px; font-weight: 700; color: var(--text-main);">Private Meal Plan URLs</div>
-                <p style="font-size: 11px; color: var(--text-muted); line-height: 1.35;">
+            <!-- Private Meal Plan Links Setup -->
+            <div class="settings-section-card">
+                <div class="settings-section-title">🥗 Private Meal Plan URLs</div>
+                <p class="settings-section-desc">
                     Paste private Google Drive file or preview links here. Stored only in your device's browser.
                 </p>
-                <div style="display: flex; flex-direction: column; gap: 6px;">
+                <div style="display: flex; flex-direction: column; gap: 8px;">
                     <input type="url" id="mealPlanUrl1" class="webhub-input" placeholder="Profile 1 Meal Plan URL (https://drive...)" oninput="saveMealPlanLinks()">
                     <input type="url" id="mealPlanUrl2" class="webhub-input" placeholder="Profile 2 Meal Plan URL (https://drive...)" oninput="saveMealPlanLinks()">
                 </div>
             </div>
 
-            <div style="background: var(--surface-subtle); padding: 12px; border-radius: var(--radius-inner); border: var(--card-border); display: flex; flex-direction: column; gap: 8px;">
-                <div style="font-size: 13px; font-weight: 700; color: var(--text-main);">Instant Local Backup</div>
-                <p style="font-size: 11.5px; color: var(--text-muted); line-height: 1.4;">
+            <!-- Instant Local Backup -->
+            <div class="settings-section-card">
+                <div class="settings-section-title">💾 Instant Local Backup</div>
+                <p class="settings-section-desc">
                     Download an updated snapshot of your entire dashboard data.
                 </p>
-                <button class="modal-save-btn" style="background: var(--primary);" onclick="triggerAppSave()">
+                <button type="button" class="modal-save-btn" onclick="triggerAppSave()">
                     💾 Save Full Backup File
                 </button>
             </div>
 
-            <div style="background: var(--surface-subtle); padding: 12px; border-radius: var(--radius-inner); border: var(--card-border); display: flex; flex-direction: column; gap: 8px;">
-                <div style="font-size: 13px; font-weight: 700; color: var(--text-main);">Auto-Save Folder (Optional)</div>
-                <p style="font-size: 11.5px; color: var(--text-muted); line-height: 1.4;">
+            <!-- Auto-Save Folder -->
+            <div class="settings-section-card">
+                <div class="settings-section-title">📁 Auto-Save Folder (Optional)</div>
+                <p class="settings-section-desc">
                     Select a local folder on your device to write backups directly without popup prompts.
                 </p>
-                <button class="modal-save-btn" style="background: var(--surface-card); color: var(--text-main); border: var(--card-border);" onclick="pickLocalBackupDirectory()">
+                <button type="button" class="modal-save-btn btn-secondary" onclick="pickLocalBackupDirectory()">
                     📁 Select Local Folder
                 </button>
-                <div id="localPathLabel" style="font-size: 11px; font-weight: 600; color: var(--text-muted); word-break: break-all;">
+                <div id="localPathLabel" style="font-size: 11px; font-weight: 600; color: var(--text-muted); word-break: break-word;">
                     No directory set (defaults to standard downloads)
                 </div>
             </div>
 
-            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.45; margin: 0;">
-                Export or import to Google Drive and local JSON files.
-            </p>
+            <!-- Cloud & Restore -->
+            <div class="settings-section-card">
+                <div class="settings-section-title">☁️ Cloud Sync & Restore</div>
+                <p class="settings-section-desc">
+                    Export or import to Google Drive and local JSON files.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button type="button" class="modal-save-btn btn-drive" onclick="saveDirectToGoogleDrive()">
+                        ☁️ Upload to Google Drive
+                    </button>
 
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-                <button class="modal-save-btn" style="background:#2E7D32;" onclick="saveDirectToGoogleDrive()">
-                    ☁️ Upload to Google Drive
-                </button>
-
-                <input type="file" id="restoreFileInput" accept=".txt,.json,application/json,text/plain" style="display:none;" onchange="handleRestoreFile(this)">
-                
-                <button class="modal-save-btn" style="background:var(--surface-subtle); color:var(--text-main); border:var(--card-border);" onclick="document.getElementById('restoreFileInput').click()">
-                    📥 Restore from File
-                </button>
+                    <input type="file" id="restoreFileInput" accept=".txt,.json,application/json,text/plain" style="display:none;" onchange="handleRestoreFile(this)">
+                    
+                    <button type="button" class="modal-save-btn btn-secondary" onclick="document.getElementById('restoreFileInput').click()">
+                        📥 Restore from File
+                    </button>
+                </div>
             </div>
 
             <div id="syncStatus" style="font-size: 12px; text-align: center; color: var(--text-muted); font-weight: 600; min-height: 16px;"></div>
