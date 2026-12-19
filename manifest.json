@@ -1,0 +1,24 @@
+{
+  "name": "The Motherboard",
+  "short_name": "Motherboard",
+  "description": "Personal dual-profile dashboard for tracking baby feeding, milestones, reading, and daily organization.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F5F0",
+  "theme_color": "#945D4C",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23F8F5F0'/%3E%3Crect x='24' y='24' width='66' height='66' rx='16' fill='%23945D4C'/%3E%3Crect x='102' y='24' width='66' height='66' rx='16' fill='%23D49785'/%3E%3Crect x='24' y='102' width='66' height='66' rx='16' fill='%23D49785'/%3E%3Crect x='102' y='102' width='66' height='66' rx='16' fill='%23945D4C'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23F8F5F0'/%3E%3Crect x='64' y='64' width='176' height='176' rx='42' fill='%23945D4C'/%3E%3Crect x='272' y='64' width='176' height='176' rx='42' fill='%23D49785'/%3E%3Crect x='64' y='272' width='176' height='176' rx='42' fill='%23D49785'/%3E%3Crect x='272' y='272' width='176' height='176' rx='42' fill='%23945D4C'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
