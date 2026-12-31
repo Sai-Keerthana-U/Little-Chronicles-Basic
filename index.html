@@ -2374,29 +2374,22 @@
 }
 .whim-tabs-strip {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    overflow-x: auto;
-    padding: 4px 0 6px;
-    min-height: 38px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-}
-.whim-tabs-strip::-webkit-scrollbar {
-    display: none;
+    padding: 2px 0 4px;
 }
 .whim-tab-pill {
     background: var(--surface-subtle);
     border: var(--card-border);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 5px 10px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--text-muted);
     cursor: pointer;
     white-space: nowrap;
-    flex-shrink: 0;
     transition: all 0.15s ease;
 }
 .whim-tab-pill.active {
@@ -2439,11 +2432,16 @@
     background: var(--surface-card);
     border: var(--card-border);
     border-radius: 999px;
-    padding: 4px 9px;
+    padding: 5px 10px;
     font-size: 11px;
     font-weight: 700;
     color: var(--text-muted);
     cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
 }
 .whim-tool-chip.danger {
     color: #E53935;
