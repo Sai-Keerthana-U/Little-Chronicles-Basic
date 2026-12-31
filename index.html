@@ -2367,11 +2367,18 @@
 
     
 /* Unified Whimsical Websites (Folder Tabs + Single Panel) */
+.whimsical-top-controls,
+.whim-tabs-strip,
+.whim-add-stack {
+    flex-shrink: 0;
+}
 .whim-tabs-strip {
     display: flex;
+    align-items: center;
     gap: 6px;
     overflow-x: auto;
-    padding: 2px 0 4px;
+    padding: 4px 0 6px;
+    min-height: 38px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 }
