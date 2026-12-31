@@ -2365,6 +2365,102 @@
     gap: 8px;
 }
 
+    
+/* Unified Whimsical Websites (Folder Tabs + Single Panel) */
+.whim-tabs-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.whim-tabs-strip::-webkit-scrollbar {
+    display: none;
+}
+.whim-tab-pill {
+    background: var(--surface-subtle);
+    border: var(--card-border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+}
+.whim-tab-pill.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(148, 93, 76, 0.28);
+}
+.whim-unified-panel {
+    background: var(--surface-subtle);
+    border: var(--card-border);
+    border-radius: var(--radius-inner);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.whim-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(130, 120, 116, 0.18);
+}
+.whim-panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.whim-panel-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.whim-tool-chip {
+    background: var(--surface-card);
+    border: var(--card-border);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+.whim-tool-chip.danger {
+    color: #E53935;
+}
+.whim-links-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.whim-add-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: var(--surface-subtle);
+    padding: 10px;
+    border-radius: var(--radius-inner);
+    border: var(--card-border);
+}
+.whim-add-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
     </style>
 </head>
 <body>
@@ -2796,7 +2892,7 @@
         </div>
     </div>
 
-    <!-- MODAL: WHIMSICAL WEBSITES -->
+    <!-- MODAL: WHIMSICAL WEBSITES (UNIFIED TABS + SINGLE PANEL) -->
     <div class="modal-overlay" id="modal-whimsical" onclick="closeFeatureModal('modal-whimsical', event)">
         <div class="modal-sheet feature-modal-sheet" onclick="event.stopPropagation()">
             <div class="modal-header">
@@ -2812,17 +2908,30 @@
                     🎲 Surprise Me!
                 </button>
                 <button class="new-folder-action-btn" onclick="promptCreateFolder()">
-                    📁 + New Folder
+                    📁 + Folder
                 </button>
             </div>
 
-            <div class="whimsical-add-bar">
-                <select id="whimsicalFolderSelect" class="whimsical-folder-select"></select>
-                <input type="url" id="newWhimsicalUrl" class="webhub-input" placeholder="Paste website URL..." onkeypress="if(event.key==='Enter') addWhimsicalSiteToFolder()">
-                <button class="add-note-btn" onclick="addWhimsicalSiteToFolder()">+ Add</button>
+            <!-- Horizontal Scrollable Folder Tabs -->
+            <div class="whim-tabs-strip" id="whimsicalTabsStrip"></div>
+
+            <!-- Single Unified Link Panel for Active Folder -->
+            <div class="whim-unified-panel" id="whimsicalUnifiedPanel">
+                <div class="whim-panel-header">
+                    <div class="whim-panel-title" id="whimActiveFolderTitle">📁 All Links</div>
+                    <div class="whim-panel-tools" id="whimActiveFolderTools"></div>
+                </div>
+                <div class="whim-links-grid" id="whimsicalLinksGrid"></div>
             </div>
 
-            <div class="whimsical-folders-stack" id="whimsicalFoldersContainer"></div>
+            <!-- Clean Add Link Bar -->
+            <div class="whim-add-stack">
+                <input type="url" id="newWhimsicalUrl" class="webhub-input" placeholder="Paste website URL (https://...)" onkeypress="if(event.key==='Enter') addWhimsicalSiteToFolder()">
+                <div class="whim-add-row">
+                    <select id="whimsicalFolderSelect" class="modal-select" style="flex:1;"></select>
+                    <button type="button" class="add-note-btn" style="padding:10px 16px; white-space:nowrap;" onclick="addWhimsicalSiteToFolder()">+ Add Link</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -4123,72 +4232,91 @@
             sub.innerText = `${totalSites} ${totalSites === 1 ? 'link' : 'links'} across ${whimsicalFolders.length} folders`;
         }
 
-        function renderWhimsicalFolders() {
-            const container = document.getElementById('whimsicalFoldersContainer');
-            const selectEl = document.getElementById('whimsicalFolderSelect');
-            if (!container || !selectEl) return;
+        let activeWhimsicalTab = 'all';
 
-            container.innerHTML = '';
-            selectEl.innerHTML = '';
+        function selectWhimsicalTab(tabId) {
+            activeWhimsicalTab = tabId;
+            renderWhimsicalFolders();
+        }
+
+        function renderWhimsicalFolders() {
+            const tabsStrip = document.getElementById('whimsicalTabsStrip');
+            const titleEl = document.getElementById('whimActiveFolderTitle');
+            const toolsEl = document.getElementById('whimActiveFolderTools');
+            const gridEl = document.getElementById('whimsicalLinksGrid');
+            const selectEl = document.getElementById('whimsicalFolderSelect');
+            if (!tabsStrip || !gridEl || !selectEl) return;
 
             if (whimsicalFolders.length === 0) {
-                whimsicalFolders.push({ id: 'wf_' + Date.now(), name: 'General', open: false, sites: [] });
+                whimsicalFolders.push({ id: 'wf_' + Date.now(), name: 'General', open: true, sites: [] });
             }
 
+            // Ensure active tab still exists
+            if (activeWhimsicalTab !== 'all' && !whimsicalFolders.some(f => f.id === activeWhimsicalTab)) {
+                activeWhimsicalTab = 'all';
+            }
+
+            // Populate Folder Select Dropdown
+            selectEl.innerHTML = '';
             whimsicalFolders.forEach(folder => {
                 const opt = document.createElement('option');
                 opt.value = folder.id;
                 opt.innerText = folder.name;
+                if (activeWhimsicalTab === folder.id) opt.selected = true;
                 selectEl.appendChild(opt);
             });
 
-            whimsicalFolders.forEach((folder, folderIndex) => {
-                const isOpen = !!folder.open;
-                const card = document.createElement('div');
-                card.className = `whimsical-folder-card ${isOpen ? 'open' : ''}`;
-                card.id = `folder-card-${folder.id}`;
-
-                const sitesList = folder.sites || [];
-
-                let chipsHtml = '';
-                if (sitesList.length === 0) {
-                    chipsHtml = '<span style="font-size:11px; color:var(--text-muted); padding:4px 0;">No links in this folder.</span>';
-                } else {
-                    sitesList.forEach((site, siteIndex) => {
-                        let cleanDisplay = site.url.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '');
-                        if (cleanDisplay.length > 28) cleanDisplay = cleanDisplay.substring(0, 26) + '...';
-
-                        chipsHtml += `
-                            <div class="whimsical-chip">
-                                <a href="${site.url}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
-                                    ✨ <span>${cleanDisplay}</span> <span class="arrow-up-right">↗</span>
-                                </a>
-                                <button class="webhub-chip-del" onclick="deleteWhimsicalSite(${folderIndex}, ${siteIndex})">✕</button>
-                            </div>
-                        `;
-                    });
-                }
-
-                card.innerHTML = `
-                    <div class="whimsical-folder-header" onclick="toggleFolderOpen('${folder.id}')">
-                        <div class="whimsical-folder-header-left">
-                            <span>📁</span>
-                            <span class="whimsical-folder-name">${folder.name}</span>
-                            <span class="whimsical-folder-count">${sitesList.length}</span>
-                        </div>
-                        <div class="whimsical-folder-actions">
-                            <button class="folder-tool-btn" onclick="event.stopPropagation(); promptRenameFolder('${folder.id}')" title="Rename folder">✏️</button>
-                            <button class="folder-tool-btn" onclick="event.stopPropagation(); deleteFolder('${folder.id}')" title="Delete folder">🗑️</button>
-                            <span class="whimsical-folder-chevron">${isOpen ? '▲' : '▼'}</span>
-                        </div>
-                    </div>
-                    <div class="whimsical-folder-content">
-                        ${chipsHtml}
-                    </div>
-                `;
-
-                container.appendChild(card);
+            // Build Horizontal Tabs
+            const totalSites = whimsicalFolders.reduce((sum, f) => sum + (f.sites ? f.sites.length : 0), 0);
+            let tabsHtml = `<button type="button" class="whim-tab-pill ${activeWhimsicalTab === 'all' ? 'active' : ''}" onclick="selectWhimsicalTab('all')">All (${totalSites})</button>`;
+            whimsicalFolders.forEach(folder => {
+                const count = folder.sites ? folder.sites.length : 0;
+                tabsHtml += `<button type="button" class="whim-tab-pill ${activeWhimsicalTab === folder.id ? 'active' : ''}" onclick="selectWhimsicalTab('${folder.id}')">${folder.name} (${count})</button>`;
             });
+            tabsStrip.innerHTML = tabsHtml;
+
+            // Render Active Panel Header & Tools
+            let itemsToRender = [];
+            if (activeWhimsicalTab === 'all') {
+                if (titleEl) titleEl.innerText = `✨ All Links (${totalSites})`;
+                if (toolsEl) toolsEl.innerHTML = '';
+                whimsicalFolders.forEach((folder, fIdx) => {
+                    (folder.sites || []).forEach((site, sIdx) => {
+                        itemsToRender.push({ site, fIdx, sIdx, folderName: folder.name });
+                    });
+                });
+            } else {
+                const fIdx = whimsicalFolders.findIndex(f => f.id === activeWhimsicalTab);
+                const folder = whimsicalFolders[fIdx];
+                if (titleEl) titleEl.innerText = `📁 ${folder.name}`;
+                if (toolsEl) {
+                    toolsEl.innerHTML = `
+                        <button type="button" class="whim-tool-chip" onclick="promptRenameFolder('${folder.id}')">✏️ Rename</button>
+                        <button type="button" class="whim-tool-chip danger" onclick="deleteFolder('${folder.id}')">🗑️</button>
+                    `;
+                }
+                (folder.sites || []).forEach((site, sIdx) => {
+                    itemsToRender.push({ site, fIdx, sIdx, folderName: folder.name });
+                });
+            }
+
+            // Render Unified Links Grid
+            if (itemsToRender.length === 0) {
+                gridEl.innerHTML = '<span style="font-size:12px; color:var(--text-muted); padding:6px 0;">No links here yet. Paste a URL below to add one!</span>';
+            } else {
+                gridEl.innerHTML = itemsToRender.map(({ site, fIdx, sIdx }) => {
+                    let cleanDisplay = site.url.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '');
+                    if (cleanDisplay.length > 30) cleanDisplay = cleanDisplay.substring(0, 28) + '...';
+                    return `
+                        <div class="whimsical-chip">
+                            <a href="${site.url}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
+                                ✨ <span>${cleanDisplay}</span> <span class="arrow-up-right">↗</span>
+                            </a>
+                            <button type="button" class="webhub-chip-del" onclick="deleteWhimsicalSite(${fIdx}, ${sIdx})">✕</button>
+                        </div>
+                    `;
+                }).join('');
+            }
 
             updateWhimsicalSubtitle();
         }
